@@ -138,8 +138,8 @@
         /* ===== COUVERTURE DU LIVRE ===== */
         .book-cover {
             width: 100%;
-            aspect-ratio: 3 / 4; /* Le secret est ici : ratio 3:4 pour coller parfaitement à l'image */
-            background: var(--accent-teal); /* Couleur de secours */
+            aspect-ratio: 3 / 4;
+            background: var(--accent-teal);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -147,15 +147,13 @@
             overflow: hidden;
         }
 
-        /* Image de couverture */
         .book-cover-img {
             width: 100%;
             height: 100%;
-            object-fit: cover; /* Remplit l'espace (qui a déjà le bon ratio) sans déformer */
+            object-fit: cover;
             z-index: 1;
         }
 
-        /* Fallback : lettre du titre */
         .book-cover-title {
             font-family: 'Aref Ruqaa', serif;
             font-size: 4rem;
@@ -166,7 +164,6 @@
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
         
-        /* Couleur de fond différente pour les cartes sans image */
         .book-card:nth-child(even) .book-cover:not(.has-image) {
             background: linear-gradient(135deg, var(--accent-red), #5a1a1a);
         }
@@ -269,16 +266,16 @@
     </footer>
 
     <script>
-    // --- 1. DONNÉES DE LA BIBLIOTHÈQUE ---
+    // --- 1. DONNÉES DE LA BIBLIOTHÈQUE (Noms et Auteurs corrigés) ---
     const libraryData = [
         {
             id: "sullam",
             titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ",
             titleFr: "Sullam al-Wusul",
             titleEn: "Sullam al-Wusul",
-            authorAr: "الشيخ عبد الله السالم الحسيني الموريتاني",
-            authorFr: "Cheikh Abdellah Salem Al-Husseini",
-            authorEn: "Sheikh Abdellah Salem Al-Husseini",
+            authorAr: "الشيخ حافظ الحكمي",
+            authorFr: "Cheikh Hafiz Al-Hakami",
+            authorEn: "Sheikh Hafiz Al-Hakami",
             descAr: "منظومة في أصول الدين والتوحيد، تتميز بسهولة الألفاظ وقوة المعاني مع شرح تفاعلي.",
             descFr: "Poème sur les fondements de la religion et le Tawhid, connu pour sa simplicité et sa profondeur.",
             descEn: "A poem on the foundations of religion and Tawhid, known for its simplicity and depth.",
@@ -291,7 +288,7 @@
             titleAr: "تَائِيَّةُ الإِلْبِيرِي",
             titleFr: "Taiyah Al-Ilbiri",
             titleEn: "Taiyah Al-Ilbiri",
-            authorAr: "أبو إسحاق الألبيري",
+            authorAr: "أبو إسحاق الإلبيري",
             authorFr: "Abu Ishaq Al-Ilbiri",
             authorEn: "Abu Ishaq Al-Ilbiri",
             descAr: "منظومة في السير إلى الله والدار الآخرة، تحث على الزهد والرغبة في الآخرة.",
@@ -306,9 +303,9 @@
             titleAr: "مَنْظُومَةٌ فِي السَّيْرِ إِلَى اللهِ وَالدَّارِ الآخِرَة",
             titleFr: "Poème sur le voyage vers Allah et l'au-delà",
             titleEn: "Poem on the Journey to Allah and the Hereafter",
-            authorAr: "غير محدد",
-            authorFr: "Auteur non spécifié",
-            authorEn: "Unspecified Author",
+            authorAr: "العلامة الإمام عبد الرحمن بن ناصر السعدي",
+            authorFr: "L'Imam Abd Al-Rahman Ibn Nasir Al-Sa'di",
+            authorEn: "Imam Abd Al-Rahman Ibn Nasir Al-Sa'di",
             descAr: "منظومة في الرقائق والزهد، تحث على السير إلى الله والاستعداد للآخرة.",
             descFr: "Poème sur l'ascétisme et le voyage vers Allah, encourageant la préparation à l'au-delà.",
             descEn: "A poem on asceticism and the journey to Allah, encouraging preparation for the Hereafter.",
@@ -318,12 +315,12 @@
         },
         {
             id: "wahhabiyyah",
-            titleAr: "إِنْ كَانَ تَابِعُ أَحْمَدَ مُتَوَهِّبًا",
-            titleFr: "In Kana Tabi' Ahmad Mutawahhiban",
-            titleEn: "In Kana Tabi' Ahmad Mutawahhiban",
-            authorAr: "غير محدد",
-            authorFr: "Auteur non spécifié",
-            authorEn: "Unspecified Author",
+            titleAr: "تَخْمِيسُ قَصِيدَةِ إِنْ كَانَ تَابِعُ أَحْمَدَ مُتَوَهِّبًا",
+            titleFr: "Takhmees de la Qasida 'In Kana Tabi' Ahmad...'",
+            titleEn: "Takhmees of the poem 'In Kana Tabi' Ahmad...'",
+            authorAr: "الشيخ ملاً عمران بن علي بن رضوان",
+            authorFr: "Cheikh Mulla Imran bin Ali bin Radwan",
+            authorEn: "Sheikh Mulla Imran bin Ali bin Radwan",
             descAr: "قصيدة في نصرة الدعوة السلفية والدفاع عنها.",
             descFr: "Poème en soutien et défense de l'appel salafiste.",
             descEn: "A poem in support and defense of the Salafi call.",
@@ -336,9 +333,9 @@
             titleAr: "أَدَاعِي الْقَبْرِ إِنَّ الْقَبْرَ لَا يُعْطِي وَلَا يَمْنَعُ",
             titleFr: "Ad'ay Al-Qabr",
             titleEn: "Ad'ay Al-Qabr",
-            authorAr: "غير محدد",
-            authorFr: "Auteur non spécifié",
-            authorEn: "Unspecified Author",
+            authorAr: "الشيخ علي بن يحيى الحدادي",
+            authorFr: "Cheikh Ali bin Yahya Al-Haddadi",
+            authorEn: "Sheikh Ali bin Yahya Al-Haddadi",
             descAr: "أبيات في الزهد والقبر والرجوع إلى الله.",
             descFr: "Versets sur l'ascétisme, la tombe et le retour à Allah.",
             descEn: "Verses on asceticism, the grave, and returning to Allah.",
@@ -351,9 +348,9 @@
             titleAr: "سَمِعْتُ الَّذِي مِنْ هَوْلِهِ أَتَأَلَّمُ",
             titleFr: "Sami'tu Alladhi Min Hawlihi Ata'allam",
             titleEn: "Sami'tu Alladhi Min Hawlihi Ata'allam",
-            authorAr: "غير محدد",
-            authorFr: "Auteur non spécifié",
-            authorEn: "Unspecified Author",
+            authorAr: "الحسين بن أحمد النجمي",
+            authorFr: "Al-Hussein bin Ahmad Al-Najmi",
+            authorEn: "Al-Hussein bin Ahmad Al-Najmi",
             descAr: "أبيات في الزهد والخوف من الله والرجوع إليه.",
             descFr: "Versets sur l'ascétisme, la crainte d'Allah et le retour vers Lui.",
             descEn: "Verses on asceticism, fear of Allah and turning back to Him.",
@@ -366,9 +363,9 @@
             titleAr: "لَامِيَّةُ ابْنِ الوَرْدِي",
             titleFr: "Lamiiyah Ibn Al-Wardi",
             titleEn: "Lamiiyah Ibn Al-Wardi",
-            authorAr: "زين الدين ابن الوردي",
-            authorFr: "Zayn Al-Din Ibn Al-Wardi",
-            authorEn: "Zayn Al-Din Ibn Al-Wardi",
+            authorAr: "عمر بن المظفّر ابن الوردي",
+            authorFr: "Omar bin Al-Muzaffar Ibn Al-Wardi",
+            authorEn: "Omar bin Al-Muzaffar Ibn Al-Wardi",
             descAr: "نصيحة جامعة في الحكم والمواعظ والاعتبار.",
             descFr: "Un conseil complet dans la sagesse, les sermons et la leçon.",
             descEn: "A comprehensive advice in wisdom, sermons, and lessons.",
@@ -381,9 +378,9 @@
             titleAr: "النُّونِيَّة: قُلْ لِلَّذِي بِالمَدْخَلِي رَمَانِي",
             titleFr: "Al-Nuniyyah : Qul Lilladhi Bil-Madkhali Ramani",
             titleEn: "Al-Nuniyyah: Qul Lilladhi Bil-Madkhali Ramani",
-            authorAr: "غير محدد",
-            authorFr: "Auteur non spécifié",
-            authorEn: "Unspecified Author",
+            authorAr: "أبو أنس سالم المصراتي",
+            authorFr: "Abu Anas Salem Al-Misrati",
+            authorEn: "Abu Anas Salem Al-Misrati",
             descAr: "قصيدة نونية في المواعظ والرقائق والرد على المخالفين.",
             descFr: "Poème en Nūn sur les sermons, l'ascétisme et la réfutation.",
             descEn: "A Nūn poem on sermons, asceticism, and refutation.",
@@ -393,12 +390,12 @@
         },
         {
             id: "lamiyah-qayyim",
-            titleAr: "لَامِيَّةُ ابْنِ القَيِّمِ فِي ذَمِّ الصُّوفِيَّة",
+            titleAr: "لَامِيَةُ ابْنِ الْقَيِّمِ فِي ذَمِّ الصُّوفِيَّة",
             titleFr: "Lamiiyah Ibn Al-Qayyim",
             titleEn: "Lamiiyah Ibn Al-Qayyim",
-            authorAr: "ابن قيم الجوزية",
-            authorFr: "Ibn Qayyim Al-Jawziyya",
-            authorEn: "Ibn Qayyim Al-Jawziyya",
+            authorAr: "الإمام ابن قيم الجوزية",
+            authorFr: "L'Imam Ibn Qayyim Al-Jawziyya",
+            authorEn: "Imam Ibn Qayyim Al-Jawziyya",
             descAr: "قصيدة لامية مشهورة في بيان حال الصوفية والرد على بدعهم.",
             descFr: "Célèbre poème Lamiiyah expliquant la situation des Soufis et réfutant leurs innovations.",
             descEn: "Famous Lamiiyah poem explaining the state of Sufis and refuting their innovations.",
@@ -411,9 +408,9 @@
             titleAr: "بَادَ الخَبِيث",
             titleFr: "Bad Al-Khabith",
             titleEn: "Bad Al-Khabith",
-            authorAr: "غير محدد",
-            authorFr: "Auteur non spécifié",
-            authorEn: "Unspecified Author",
+            authorAr: "أبي عبد الرحمن أحمد الحلبي",
+            authorFr: "Abu Abd Al-Rahman Ahmad Al-Halabi",
+            authorEn: "Abu Abd Al-Rahman Ahmad Al-Halabi",
             descAr: "أبيات متفرقة في ذم الشر والفساد والتحذير منه.",
             descFr: "Versets dispersés blâmant le mal et la corruption.",
             descEn: "Scattered verses blaming evil and corruption.",
