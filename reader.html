@@ -36,7 +36,7 @@
             height: 100vh;
         }
 
-        /* ===== OVERLAY BISMILLAH (Uniquement si on veut le garder pour Sullam) ===== */
+        /* ===== OVERLAY BISMILLAH ===== */
         .bismillah-overlay {
             position: fixed; inset: 0; background: var(--bg-primary);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -178,9 +178,10 @@
             right: var(--sidebar-width); left: 0;
             overflow-y: auto; padding: 40px 20px;
             display: flex; justify-content: center;
-            transition: right 0.3s ease;
+            transition: right 0.3s ease, bottom 0.3s ease; /* Ajout de bottom pour l'expansion */
         }
         .main-content.full-width { right: 0; }
+        .main-content.bar-hidden { bottom: 0; } /* Prend l'espace quand la barre disparaît */
         
         .text-container {
             width: 100%; max-width: 800px;
@@ -674,6 +675,22 @@
         let isSidebarOpen = true;
         let currentLang = localStorage.getItem('sullam_lang') || 'ar';
 
+        // ⚠️ GESTION DU SCROLL MANUEL
+        let isUserScrolling = false;
+        let userScrollTimeout;
+
+        function handleUserScroll() {
+            isUserScrolling = true;
+            clearTimeout(userScrollTimeout);
+            userScrollTimeout = setTimeout(() => {
+                isUserScrolling = false;
+            }, 4000); // 4 secondes de répit après avoir scrollé
+        }
+
+        mainContent.addEventListener('wheel', handleUserScroll, { passive: true });
+        mainContent.addEventListener('touchmove', handleUserScroll, { passive: true });
+        mainContent.addEventListener('mousedown', handleUserScroll);
+
         // Mise à jour des titres
         document.title = `Lecture | ${bookData.titleAr}`;
         sidebarBookTitle.textContent = bookData.titleAr;
@@ -722,8 +739,10 @@
             let st = mainContent.scrollTop;
             if (st > lastScrollTop && st > 50) {
                 readingBar.classList.add('hidden-bar');
+                mainContent.classList.add('bar-hidden'); // ← Fait remonter le contenu pour boucher le vide
             } else {
                 readingBar.classList.remove('hidden-bar');
+                mainContent.classList.remove('bar-hidden'); // ← Rétablit l'espace pour la barre
             }
             lastScrollTop = st <= 0 ? 0 : st;
         });
@@ -916,8 +935,8 @@
             localStorage.setItem(`sullam_chapter_${bookId}`, currentChapter);
             renderChapters(searchInput.value.trim());
             
-            // ⚠️ Remonter TOUJOURS en haut quand on change de chapitre
-            mainContent.scrollTop = 0;
+            // Remonter tout en haut à chaque changement de chapitre
+            mainContent.scrollTo({ top: 0, behavior: 'smooth' });
             
             if (!keepAudio) {
                 progressFill.style.width = '0%';
@@ -944,7 +963,6 @@
             progressFill.style.width = progress + '%';
             progressText.textContent = toArabicNumerals(Math.round(progress)) + '٪';
 
-            // ⚠️ On ne scrolle PAS automatiquement, on change juste la classe de surlignage
             versesData.forEach((v, index) => {
                 const el = document.getElementById(`verse-${index}`);
                 if (el) {
@@ -952,6 +970,16 @@
                         if (!el.classList.contains('active-verse')) {
                             document.querySelectorAll('.verse-line').forEach(l => l.classList.remove('active-verse'));
                             el.classList.add('active-verse');
+                            
+                            // ⚠️ Suivi automatique intelligent
+                            // Si l'utilisateur ne scrolle pas manuellement, on recentre
+                            if (!isUserScrolling) {
+                                if (index === 0) {
+                                    mainContent.scrollTo({ top: 0, behavior: 'smooth' }); // Le 1er verset remonte au titre
+                                } else {
+                                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }
+                            }
                         }
                     } else {
                         el.classList.remove('active-verse');
