@@ -135,9 +135,9 @@
             outline-color: var(--accent-gold);
         }
 
-        /* Couverture du livre (Fausse couverture stylisée) */
+        /* Couverture du livre (Image ou Fallback) */
         .book-cover {
-            height: 180px;
+            height: 220px;
             background: linear-gradient(135deg, var(--accent-teal), #1a3a4a);
             display: flex;
             align-items: center;
@@ -148,7 +148,18 @@
         .book-cover::before {
             content: ''; position: absolute; inset: 15px;
             border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
+            pointer-events: none; z-index: 2;
         }
+        /* Image de couverture */
+        .book-cover-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        /* Fallback : lettre du titre */
         .book-cover-title {
             font-family: 'Aref Ruqaa', serif;
             font-size: 2.5rem;
@@ -158,7 +169,7 @@
             padding: 0 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
-        .book-card:nth-child(even) .book-cover {
+        .book-card:nth-child(even) .book-cover:not(.has-image) {
             background: linear-gradient(135deg, var(--accent-red), #5a1a1a);
         }
 
@@ -229,7 +240,6 @@
 </head>
 <body>
 
-    <!-- HEADER -->
     <header class="header">
         <h1 class="header-title" id="siteTitle">مكتبة المتون</h1>
         <p class="header-subtitle" id="siteSubtitle">المنصة التفاعلية لقراءة وحفظ المتون العلمية</p>
@@ -254,18 +264,16 @@
         </div>
     </header>
 
-    <!-- GALERIE DE LIVRES -->
     <main class="gallery-container" id="galleryContainer"></main>
 
     <footer class="footer">
         <p>© <span id="year"></span> <span id="footerTitle">مكتبة المتون</span>. جميع الحقوق محفوظة.</p>
     </footer>
 
-    <!-- =========================================================
-         LOGIQUE JS
-         ========================================================= -->
     <script>
     // --- 1. DONNÉES DE LA BIBLIOTHÈQUE (10 livres) ---
+    // ⚠️ Ajoute simplement le chemin de l'image dans "cover" : "covers/nom-du-fichier.jpg"
+    // Laisse vide "" ou supprime la ligne pour garder la lettre par défaut.
     const libraryData = [
         {
             id: "sullam",
@@ -279,6 +287,7 @@
             descFr: "Poème sur les fondements de la religion et le Tawhid, connu pour sa simplicité et sa profondeur.",
             descEn: "A poem on the foundations of religion and Tawhid, known for its simplicity and depth.",
             type: { ar: "منظومة", fr: "Poème", en: "Poem" },
+            cover: "covers/sullam.jpg",
             link: "reader.html?book=sullam"
         },
         {
@@ -293,6 +302,7 @@
             descFr: "Poème sur le voyage vers Allah et l'au-delà, encourageant l'ascétisme.",
             descEn: "A poem on the journey to Allah and the Hereafter, encouraging asceticism.",
             type: { ar: "قصيدة", fr: "Ode", en: "Ode" },
+            cover: "covers/taiyah.jpg",
             link: "reader.html?book=taiyah"
         },
         {
@@ -307,6 +317,7 @@
             descFr: "Poème sur l'ascétisme et le voyage vers Allah, encourageant la préparation à l'au-delà.",
             descEn: "A poem on asceticism and the journey to Allah, encouraging preparation for the Hereafter.",
             type: { ar: "منظومة", fr: "Poème", en: "Poem" },
+            cover: "covers/siyar.jpg",
             link: "reader.html?book=siyar"
         },
         {
@@ -321,6 +332,7 @@
             descFr: "Poème en soutien et défense de l'appel salafiste.",
             descEn: "A poem in support and defense of the Salafi call.",
             type: { ar: "قصيدة", fr: "Ode", en: "Ode" },
+            cover: "covers/wahhabiyyah.jpg",
             link: "reader.html?book=wahhabiyyah"
         },
         {
@@ -335,6 +347,7 @@
             descFr: "Versets sur l'ascétisme, la tombe et le retour à Allah.",
             descEn: "Verses on asceticism, the grave, and returning to Allah.",
             type: { ar: "أبيات", fr: "Vers", en: "Verses" },
+            cover: "covers/adai-qabr.jpg",
             link: "reader.html?book=adai-qabr"
         },
         {
@@ -349,6 +362,7 @@
             descFr: "Versets sur l'ascétisme, la crainte d'Allah et le retour vers Lui.",
             descEn: "Verses on asceticism, fear of Allah and turning back to Him.",
             type: { ar: "أبيات", fr: "Vers", en: "Verses" },
+            cover: "covers/samitu.jpg",
             link: "reader.html?book=samitu"
         },
         {
@@ -363,6 +377,7 @@
             descFr: "Un conseil complet dans la sagesse, les sermons et la leçon.",
             descEn: "A comprehensive advice in wisdom, sermons, and lessons.",
             type: { ar: "لامية", fr: "Poème Lamiiyah", en: "Lamiiyah Poem" },
+            cover: "covers/lamiyah-wardi.jpg",
             link: "reader.html?book=lamiyah-wardi"
         },
         {
@@ -377,6 +392,7 @@
             descFr: "Poème en Nūn sur les sermons, l'ascétisme et la réfutation.",
             descEn: "A Nūn poem on sermons, asceticism, and refutation.",
             type: { ar: "نونية", fr: "Poème Nūn", en: "Nūn Poem" },
+            cover: "covers/nuniyah.jpg",
             link: "reader.html?book=nuniyah"
         },
         {
@@ -391,6 +407,7 @@
             descFr: "Célèbre poème Lamiiyah expliquant la situation des Soufis et réfutant leurs innovations.",
             descEn: "Famous Lamiiyah poem explaining the state of Sufis and refuting their innovations.",
             type: { ar: "لامية", fr: "Poème Lamiiyah", en: "Lamiiyah Poem" },
+            cover: "covers/lamiyah-qayyim.jpg",
             link: "reader.html?book=lamiyah-qayyim"
         },
         {
@@ -405,6 +422,7 @@
             descFr: "Versets dispersés blâmant le mal et la corruption.",
             descEn: "Scattered verses blaming evil and corruption.",
             type: { ar: "أبيات", fr: "Vers", en: "Verses" },
+            cover: "covers/bad-al-khabith.jpg",
             link: "reader.html?book=bad-al-khabith"
         }
     ];
@@ -417,8 +435,7 @@
             searchPlaceholder: "ابحث عن متن أو مؤلف...",
             author: "المؤلف",
             readBtn: "اقرأ الآن",
-            noResult: "لا توجد نتائج مطابقة لبحثك.",
-            footerText: "جميع الحقوق محفوظة."
+            noResult: "لا توجد نتائج مطابقة لبحثك."
         },
         fr: {
             siteTitle: "Bibliothèque des Mutun",
@@ -426,8 +443,7 @@
             searchPlaceholder: "Rechercher un texte ou un auteur...",
             author: "Auteur",
             readBtn: "Lire maintenant",
-            noResult: "Aucun résultat ne correspond à votre recherche.",
-            footerText: "Tous droits réservés."
+            noResult: "Aucun résultat ne correspond à votre recherche."
         },
         en: {
             siteTitle: "Mutun Library",
@@ -435,8 +451,7 @@
             searchPlaceholder: "Search for a text or author...",
             author: "Author",
             readBtn: "Read now",
-            noResult: "No results match your search.",
-            footerText: "All rights reserved."
+            noResult: "No results match your search."
         }
     };
 
@@ -501,13 +516,22 @@
             const typeLabel = book.type[currentLang] || book.type['ar'];
             
             const coverLetter = title.charAt(0);
+            const hasCover = book.cover && book.cover.trim() !== '';
+
+            // On construit la couverture : si une image existe, elle est affichée ; sinon, la lettre est visible.
+            // L'événement onerror masque l'image si elle ne se charge pas → la lettre apparaît.
+            const coverHTML = hasCover
+                ? `<img src="${book.cover}" class="book-cover-img" alt="${title}" 
+                        onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.querySelector('.book-cover-title').style.display='block';">
+                   <div class="book-cover-title" style="display:none;">${coverLetter}</div>`
+                : `<div class="book-cover-title">${coverLetter}</div>`;
 
             const card = document.createElement('a');
             card.href = book.link;
             card.className = 'book-card';
             card.innerHTML = `
-                <div class="book-cover">
-                    <div class="book-cover-title">${coverLetter}</div>
+                <div class="book-cover ${hasCover ? 'has-image' : ''}">
+                    ${coverHTML}
                 </div>
                 <div class="book-info">
                     <div class="book-author">${t.author} : ${author}</div>
