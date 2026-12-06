@@ -76,7 +76,10 @@
             background: white; transition: 0.3s;
         }
         .search-box input:focus { outline: none; border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.2); }
-        
+        .search-box::after {
+            content: '🔍'; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;
+        }
+
         .lang-btn {
             display: flex; align-items: center; justify-content: center; gap: 8px;
             background: white; border: 1px solid var(--border-color);
@@ -132,40 +135,38 @@
             outline-color: var(--accent-gold);
         }
 
-        /* Couverture du livre (Image ou Fallback) */
+        /* ===== COUVERTURE DU LIVRE ===== */
         .book-cover {
-            height: 220px;
-            background: linear-gradient(135deg, var(--accent-teal), #1a3a4a);
+            width: 100%;
+            aspect-ratio: 3 / 4; /* Le secret est ici : ratio 3:4 pour coller parfaitement à l'image */
+            background: var(--accent-teal); /* Couleur de secours */
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
             overflow: hidden;
         }
-        .book-cover::before {
-            content: ''; position: absolute; inset: 15px;
-            border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
-            pointer-events: none; z-index: 2;
-        }
+
         /* Image de couverture */
         .book-cover-img {
-            position: absolute;
-            inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: cover; /* Remplit l'espace (qui a déjà le bon ratio) sans déformer */
             z-index: 1;
         }
+
         /* Fallback : lettre du titre */
         .book-cover-title {
             font-family: 'Aref Ruqaa', serif;
-            font-size: 2.5rem;
+            font-size: 4rem;
             color: white;
             text-align: center;
             z-index: 1;
             padding: 0 20px;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
+        
+        /* Couleur de fond différente pour les cartes sans image */
         .book-card:nth-child(even) .book-cover:not(.has-image) {
             background: linear-gradient(135deg, var(--accent-red), #5a1a1a);
         }
@@ -268,9 +269,7 @@
     </footer>
 
     <script>
-    // --- 1. DONNÉES DE LA BIBLIOTHÈQUE (10 livres) ---
-    // ⚠️ Ajoute simplement le chemin de l'image dans "cover" : "covers/nom-du-fichier.jpg"
-    // Laisse vide "" ou supprime la ligne pour garder la lettre par défaut.
+    // --- 1. DONNÉES DE LA BIBLIOTHÈQUE ---
     const libraryData = [
         {
             id: "sullam",
@@ -515,8 +514,6 @@
             const coverLetter = title.charAt(0);
             const hasCover = book.cover && book.cover.trim() !== '';
 
-            // On construit la couverture : si une image existe, elle est affichée ; sinon, la lettre est visible.
-            // L'événement onerror masque l'image si elle ne se charge pas → la lettre apparaît.
             const coverHTML = hasCover
                 ? `<img src="${book.cover}" class="book-cover-img" alt="${title}" 
                         onerror="this.style.display='none'; this.parentElement.classList.remove('has-image'); this.parentElement.querySelector('.book-cover-title').style.display='block';">
