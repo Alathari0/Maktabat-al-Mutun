@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة المتون | La Bibliothèque des Mutun</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
+
+        :root {
+            --bg-primary: #f4efe8;
+            --bg-card: #fdfaf5;
+            --text-primary: #2b1d14;
+            --text-secondary: #6b5b4e;
+            --accent-gold: #c2a76f;
+            --accent-red: #8b2c2c;
+            --accent-teal: #2d4a5a;
+            --border-color: #d4c5b0;
+            --shadow: rgba(44, 24, 16, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Amiri', 'Scheherazade New', serif;
+            background-color: var(--bg-primary);
+            background-image: radial-gradient(#e6dfd5 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(244, 239, 232, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-title { 
+            font-family: 'Aref Ruqaa', serif; 
+            font-size: 2.5rem; 
+            color: var(--accent-red); 
+            margin-bottom: 5px; 
+        }
+        .header-subtitle {
+            font-family: 'Cairo', sans-serif; 
+            font-size: 1rem; 
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        /* Barre de recherche et Langues */
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            max-width: 800px;
+            align-items: center;
+        }
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+        .search-box input {
+            width: 100%; padding: 12px 40px 12px 15px;
+            border: 1px solid var(--border-color); border-radius: 25px;
+            font-family: 'Cairo', sans-serif; font-size: 1rem;
+            background: white; transition: 0.3s;
+        }
+        .search-box input:focus { outline: none; border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.2); }
+        .search-box::after {
+            content: '🔍'; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); font-size: 1.1rem;
+        }
+
+        .lang-btn {
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: white; border: 1px solid var(--border-color);
+            padding: 10px 15px; border-radius: 25px; cursor: pointer;
+            font-family: 'Cairo', sans-serif; font-weight: 600; color: var(--text-primary);
+            transition: 0.2s;
+        }
+        .lang-btn:hover { border-color: var(--accent-gold); background: var(--bg-primary); }
+        
+        .lang-menu {
+            position: absolute; top: 100px; left: 20px;
+            background: white; border: 1px solid var(--border-color);
+            border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: none; flex-direction: column; overflow: hidden; z-index: 120;
+        }
+        .lang-menu.show { display: flex; }
+        .lang-option {
+            padding: 10px 20px; cursor: pointer; font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem; transition: 0.2s; border-bottom: 1px solid var(--border-color);
+        }
+        .lang-option:last-child { border-bottom: none; }
+        .lang-option:hover { background: var(--bg-primary); color: var(--accent-teal); }
+
+        /* ===== GRILLE DE LIVRES (GALERIE) ===== */
+        .gallery-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* CARTE DE LIVRE */
+        .book-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 25px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            outline: 2px solid transparent; outline-offset: -6px;
+        }
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(44, 24, 16, 0.15);
+            outline-color: var(--accent-gold);
+        }
+
+        /* Couverture du livre (Fausse couverture stylisée) */
+        .book-cover {
+            height: 180px;
+            background: linear-gradient(135deg, var(--accent-teal), #1a3a4a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .book-cover::before {
+            content: ''; position: absolute; inset: 15px;
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 10px;
+        }
+        .book-cover-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.5rem;
+            color: white;
+            text-align: center;
+            z-index: 1;
+            padding: 0 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .book-card:nth-child(even) .book-cover {
+            background: linear-gradient(135deg, var(--accent-red), #5a1a1a);
+        }
+
+        .book-info {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .book-author {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .book-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.3rem;
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .book-desc {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+        .book-action {
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px dashed var(--border-color); padding-top: 15px;
+        }
+        .book-type-badge {
+            font-family: 'Cairo', sans-serif; font-size: 0.8rem; 
+            background: var(--bg-primary); color: var(--accent-teal);
+            padding: 4px 12px; border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+        .book-action-btn {
+            background: var(--accent-teal);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: flex; align-items: center; gap: 5px;
+            transition: 0.2s;
+        }
+        .book-card:hover .book-action-btn { background: var(--accent-gold); }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center; padding: 30px; margin-top: 50px;
+            border-top: 1px solid var(--border-color);
+            font-family: 'Cairo', sans-serif; color: var(--text-secondary); font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .header-controls { flex-direction: column; }
+            .lang-btn { width: 100%; }
+            .lang-menu { top: 140px; width: 80%; left: 10%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1 class="header-title" id="siteTitle">مكتبة المتون</h1>
+        <p class="header-subtitle" id="siteSubtitle">المنصة التفاعلية لقراءة وحفظ المتون العلمية</p>
+        
+        <div class="header-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن متن أو مؤلف...">
+            </div>
+            <button class="lang-btn" id="langBtn">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="2" y1="12" x2="22" y2="12"></line>
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+                <span id="currentLangText">العربية</span>
+            </button>
+            <div class="lang-menu" id="langMenu">
+                <div class="lang-option" data-lang="ar">العربية</div>
+                <div class="lang-option" data-lang="fr">Français</div>
+                <div class="lang-option" data-lang="en">English</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- GALERIE DE LIVRES -->
+    <main class="gallery-container" id="galleryContainer"></main>
+
+    <footer class="footer">
+        <p>© <span id="year"></span> <span id="footerTitle">مكتبة المتون</span>. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <!-- =========================================================
+         LOGIQUE JS
+         ========================================================= -->
+    <script>
+    // --- 1. DONNÉES DE LA BIBLIOTHÈQUE (10 livres) ---
+    const libraryData = [
+        {
+            id: "sullam",
+            titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ",
+            titleFr: "Sullam al-Wusul",
+            titleEn: "Sullam al-Wusul",
+            authorAr: "الشيخ عبد الله السالم الحسيني الموريتاني",
+            authorFr: "Cheikh Abdellah Salem Al-Husseini",
+            authorEn: "Sheikh Abdellah Salem Al-Husseini",
+            descAr: "منظومة في أصول الدين والتوحيد، تتميز بسهولة الألفاظ وقوة المعاني مع شرح تفاعلي.",
+            descFr: "Poème sur les fondements de la religion et le Tawhid, connu pour sa simplicité et sa profondeur.",
+            descEn: "A poem on the foundations of religion and Tawhid, known for its simplicity and depth.",
+            type: { ar: "منظومة", fr: "Poème", en: "Poem" },
+            link: "reader.html?book=sullam"
+        },
+        {
+            id: "taiyah",
+            titleAr: "تَائِيَّةُ الإِلْبِيرِي",
+            titleFr: "Taiyah Al-Ilbiri",
+            titleEn: "Taiyah Al-Ilbiri",
+            authorAr: "أبو إسحاق الألبيري",
+            authorFr: "Abu Ishaq Al-Ilbiri",
+            authorEn: "Abu Ishaq Al-Ilbiri",
+            descAr: "منظومة في السير إلى الله والدار الآخرة، تحث على الزهد والرغبة في الآخرة.",
+            descFr: "Poème sur le voyage vers Allah et l'au-delà, encourageant l'ascétisme.",
+            descEn: "A poem on the journey to Allah and the Hereafter, encouraging asceticism.",
+            type: { ar: "قصيدة", fr: "Ode", en: "Ode" },
+            link: "reader.html?book=taiyah"
+        },
+        {
+            id: "siyar",
+            titleAr: "مَنْظُومَةٌ فِي السَّيْرِ إِلَى اللهِ وَالدَّارِ الآخِرَة",
+            titleFr: "Poème sur le voyage vers Allah et l'au-delà",
+            titleEn: "Poem on the Journey to Allah and the Hereafter",
+            authorAr: "غير محدد",
+            authorFr: "Auteur non spécifié",
+            authorEn: "Unspecified Author",
+            descAr: "منظومة في الرقائق والزهد، تحث على السير إلى الله والاستعداد للآخرة.",
+            descFr: "Poème sur l'ascétisme et le voyage vers Allah, encourageant la préparation à l'au-delà.",
+            descEn: "A poem on asceticism and the journey to Allah, encouraging preparation for the Hereafter.",
+            type: { ar: "منظومة", fr: "Poème", en: "Poem" },
+            link: "reader.html?book=siyar"
+        },
+        {
+            id: "wahhabiyyah",
+            titleAr: "إِنْ كَانَ تَابِعُ أَحْمَدَ مُتَوَهِّبًا",
+            titleFr: "In Kana Tabi' Ahmad Mutawahhiban",
+            titleEn: "In Kana Tabi' Ahmad Mutawahhiban",
+            authorAr: "غير محدد",
+            authorFr: "Auteur non spécifié",
+            authorEn: "Unspecified Author",
+            descAr: "قصيدة في نصرة الدعوة السلفية والدفاع عنها.",
+            descFr: "Poème en soutien et défense de l'appel salafiste.",
+            descEn: "A poem in support and defense of the Salafi call.",
+            type: { ar: "قصيدة", fr: "Ode", en: "Ode" },
+            link: "reader.html?book=wahhabiyyah"
+        },
+        {
+            id: "adai-qabr",
+            titleAr: "أَدَاعِي الْقَبْرِ إِنَّ الْقَبْرَ لَا يُعْطِي وَلَا يَمْنَعُ",
+            titleFr: "Ad'ay Al-Qabr",
+            titleEn: "Ad'ay Al-Qabr",
+            authorAr: "غير محدد",
+            authorFr: "Auteur non spécifié",
+            authorEn: "Unspecified Author",
+            descAr: "أبيات في الزهد والقبر والرجوع إلى الله.",
+            descFr: "Versets sur l'ascétisme, la tombe et le retour à Allah.",
+            descEn: "Verses on asceticism, the grave, and returning to Allah.",
+            type: { ar: "أبيات", fr: "Vers", en: "Verses" },
+            link: "reader.html?book=adai-qabr"
+        },
+        {
+            id: "samitu",
+            titleAr: "سَمِعْتُ الَّذِي مِنْ هَوْلِهِ أَتَأَلَّمُ",
+            titleFr: "Sami'tu Alladhi Min Hawlihi Ata'allam",
+            titleEn: "Sami'tu Alladhi Min Hawlihi Ata'allam",
+            authorAr: "غير محدد",
+            authorFr: "Auteur non spécifié",
+            authorEn: "Unspecified Author",
+            descAr: "أبيات في الزهد والخوف من الله والرجوع إليه.",
+            descFr: "Versets sur l'ascétisme, la crainte d'Allah et le retour vers Lui.",
+            descEn: "Verses on asceticism, fear of Allah and turning back to Him.",
+            type: { ar: "أبيات", fr: "Vers", en: "Verses" },
+            link: "reader.html?book=samitu"
+        },
+        {
+            id: "lamiyah-wardi",
+            titleAr: "لَامِيَّةُ ابْنِ الوَرْدِي",
+            titleFr: "Lamiiyah Ibn Al-Wardi",
+            titleEn: "Lamiiyah Ibn Al-Wardi",
+            authorAr: "زين الدين ابن الوردي",
+            authorFr: "Zayn Al-Din Ibn Al-Wardi",
+            authorEn: "Zayn Al-Din Ibn Al-Wardi",
+            descAr: "نصيحة جامعة في الحكم والمواعظ والاعتبار.",
+            descFr: "Un conseil complet dans la sagesse, les sermons et la leçon.",
+            descEn: "A comprehensive advice in wisdom, sermons, and lessons.",
+            type: { ar: "لامية", fr: "Poème Lamiiyah", en: "Lamiiyah Poem" },
+            link: "reader.html?book=lamiyah-wardi"
+        },
+        {
+            id: "nuniyah",
+            titleAr: "النُّونِيَّة: قُلْ لِلَّذِي بِالمَدْخَلِي رَمَانِي",
+            titleFr: "Al-Nuniyyah : Qul Lilladhi Bil-Madkhali Ramani",
+            titleEn: "Al-Nuniyyah: Qul Lilladhi Bil-Madkhali Ramani",
+            authorAr: "غير محدد",
+            authorFr: "Auteur non spécifié",
+            authorEn: "Unspecified Author",
+            descAr: "قصيدة نونية في المواعظ والرقائق والرد على المخالفين.",
+            descFr: "Poème en Nūn sur les sermons, l'ascétisme et la réfutation.",
+            descEn: "A Nūn poem on sermons, asceticism, and refutation.",
+            type: { ar: "نونية", fr: "Poème Nūn", en: "Nūn Poem" },
+            link: "reader.html?book=nuniyah"
+        },
+        {
+            id: "lamiyah-qayyim",
+            titleAr: "لَامِيَّةُ ابْنِ القَيِّمِ فِي ذَمِّ الصُّوفِيَّة",
+            titleFr: "Lamiiyah Ibn Al-Qayyim",
+            titleEn: "Lamiiyah Ibn Al-Qayyim",
+            authorAr: "ابن قيم الجوزية",
+            authorFr: "Ibn Qayyim Al-Jawziyya",
+            authorEn: "Ibn Qayyim Al-Jawziyya",
+            descAr: "قصيدة لامية مشهورة في بيان حال الصوفية والرد على بدعهم.",
+            descFr: "Célèbre poème Lamiiyah expliquant la situation des Soufis et réfutant leurs innovations.",
+            descEn: "Famous Lamiiyah poem explaining the state of Sufis and refuting their innovations.",
+            type: { ar: "لامية", fr: "Poème Lamiiyah", en: "Lamiiyah Poem" },
+            link: "reader.html?book=lamiyah-qayyim"
+        },
+        {
+            id: "bad-al-khabith",
+            titleAr: "بَادَ الخَبِيث",
+            titleFr: "Bad Al-Khabith",
+            titleEn: "Bad Al-Khabith",
+            authorAr: "غير محدد",
+            authorFr: "Auteur non spécifié",
+            authorEn: "Unspecified Author",
+            descAr: "أبيات متفرقة في ذم الشر والفساد والتحذير منه.",
+            descFr: "Versets dispersés blâmant le mal et la corruption.",
+            descEn: "Scattered verses blaming evil and corruption.",
+            type: { ar: "أبيات", fr: "Vers", en: "Verses" },
+            link: "reader.html?book=bad-al-khabith"
+        }
+    ];
+
+    // --- 2. TRADUCTIONS ---
+    const translations = {
+        ar: {
+            siteTitle: "مكتبة المتون",
+            siteSubtitle: "المنصة التفاعلية لقراءة وحفظ المتون العلمية",
+            searchPlaceholder: "ابحث عن متن أو مؤلف...",
+            author: "المؤلف",
+            readBtn: "اقرأ الآن",
+            noResult: "لا توجد نتائج مطابقة لبحثك.",
+            footerText: "جميع الحقوق محفوظة."
+        },
+        fr: {
+            siteTitle: "Bibliothèque des Mutun",
+            siteSubtitle: "Plateforme interactive de lecture et de mémorisation des poèmes scientifiques",
+            searchPlaceholder: "Rechercher un texte ou un auteur...",
+            author: "Auteur",
+            readBtn: "Lire maintenant",
+            noResult: "Aucun résultat ne correspond à votre recherche.",
+            footerText: "Tous droits réservés."
+        },
+        en: {
+            siteTitle: "Mutun Library",
+            siteSubtitle: "Interactive platform for reading and memorizing scientific poems",
+            searchPlaceholder: "Search for a text or author...",
+            author: "Author",
+            readBtn: "Read now",
+            noResult: "No results match your search.",
+            footerText: "All rights reserved."
+        }
+    };
+
+    // --- 3. GESTION DE LA LANGUE ---
+    let currentLang = localStorage.getItem('sullam_lang') || 'ar';
+    const langBtn = document.getElementById('langBtn');
+    const langMenu = document.getElementById('langMenu');
+    const currentLangText = document.getElementById('currentLangText');
+    const searchInput = document.getElementById('searchInput');
+    const galleryContainer = document.getElementById('galleryContainer');
+
+    langBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        langMenu.classList.toggle('show');
+    });
+    document.addEventListener('click', (e) => {
+        if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) langMenu.classList.remove('show');
+    });
+
+    document.querySelectorAll('.lang-option').forEach(opt => {
+        opt.addEventListener('click', (e) => {
+            currentLang = e.target.dataset.lang;
+            localStorage.setItem('sullam_lang', currentLang);
+            applyLanguage();
+            langMenu.classList.remove('show');
+        });
+    });
+
+    function applyLanguage() {
+        const t = translations[currentLang];
+        document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
+        currentLangText.textContent = currentLang === 'ar' ? 'العربية' : (currentLang === 'fr' ? 'Français' : 'English');
+        document.getElementById('siteTitle').textContent = t.siteTitle;
+        document.getElementById('siteSubtitle').textContent = t.siteSubtitle;
+        document.getElementById('footerTitle').textContent = t.siteTitle;
+        searchInput.placeholder = t.searchPlaceholder;
+        renderGallery();
+    }
+
+    // --- 4. GÉNÉRATION DE LA GALERIE ---
+    function renderGallery(filter = '') {
+        galleryContainer.innerHTML = '';
+        const t = translations[currentLang];
+
+        const filteredBooks = libraryData.filter(book => {
+            if (!filter) return true;
+            const term = filter.toLowerCase();
+            const title = (currentLang === 'ar' ? book.titleAr : (currentLang === 'fr' ? book.titleFr : book.titleEn)).toLowerCase();
+            const author = (currentLang === 'ar' ? book.authorAr : (currentLang === 'fr' ? book.authorFr : book.authorEn)).toLowerCase();
+            return title.includes(term) || author.includes(term);
+        });
+
+        if (filteredBooks.length === 0) {
+            galleryContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; font-family: 'Cairo'; color: var(--text-secondary); font-size: 1.2rem;">${t.noResult}</div>`;
+            return;
+        }
+
+        filteredBooks.forEach(book => {
+            const title = currentLang === 'ar' ? book.titleAr : (currentLang === 'fr' ? book.titleFr : book.titleEn);
+            const author = currentLang === 'ar' ? book.authorAr : (currentLang === 'fr' ? book.authorFr : book.authorEn);
+            const desc = currentLang === 'ar' ? book.descAr : (currentLang === 'fr' ? book.descFr : book.descEn);
+            const typeLabel = book.type[currentLang] || book.type['ar'];
+            
+            const coverLetter = title.charAt(0);
+
+            const card = document.createElement('a');
+            card.href = book.link;
+            card.className = 'book-card';
+            card.innerHTML = `
+                <div class="book-cover">
+                    <div class="book-cover-title">${coverLetter}</div>
+                </div>
+                <div class="book-info">
+                    <div class="book-author">${t.author} : ${author}</div>
+                    <h2 class="book-title">${title}</h2>
+                    <p class="book-desc">${desc}</p>
+                    <div class="book-action">
+                        <span class="book-type-badge">${typeLabel}</span>
+                        <span class="book-action-btn">
+                            ${t.readBtn}
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                </div>
+            `;
+            galleryContainer.appendChild(card);
+        });
+    }
+
+    // --- 5. RECHERCHE ---
+    searchInput.addEventListener('input', (e) => {
+        renderGallery(e.target.value.trim());
+    });
+
+    // --- INITIALISATION ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+    applyLanguage();
+    </script>
+</body>
+</html>
