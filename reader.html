@@ -1872,4 +1872,268 @@
         });
         closeModal.addEventListener('click', () => contextModal.classList.remove('show'));
         contextModal.addEventListener('click', (e) => {
-            if (e.target === contextModal) contextModal.classList
+            if (e.target === contextModal) contextModal.classList.remove('show');
+        });
+
+        closeFloatingDef.addEventListener('click', (e) => {
+            e.stopPropagation();
+            floatingDefOverlay.classList.remove('show');
+            floatingDefBox.classList.remove('show');
+        });
+        closeSidebarDef.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebarDefinition.classList.remove('show');
+        });
+        document.addEventListener('click', (e) => {
+            if (!e.target.classList.contains('highlight-term') && !e.target.closest('.floating-def-box') && !e.target.closest('#sidebarDefinition')) {
+                floatingDefOverlay.classList.remove('show');
+                floatingDefBox.classList.remove('show');
+                sidebarDefinition.classList.remove('show');
+            }
+        });
+
+        function renderChapters(filter = '') {
+            chaptersList.innerHTML = '';
+            const filtered = bookData.chapters.filter(ch => !filter || ch.title.includes(filter) || ch.text.includes(filter));
+            
+            filtered.forEach(ch => {
+                const item = document.createElement('div');
+                item.className = 'chapter-item' + (ch.id - 1 === currentChapter ? ' active' : '');
+                
+                let displayNum = ch.id < 3 && bookId === 'sullam' ? '٠' : toArabicNumerals(ch.id - (bookId === 'sullam' ? 2 : 1));
+                let displayTitle = ch.title;
+                if (ch.title === "فصل") {
+                    displayTitle = "الفصل " + getArabicOrdinal(ch.id - 2);
+                }
+
+                item.innerHTML = `<div class="num">${displayNum}</div><div class="name">${displayTitle}</div>`;
+                item.addEventListener('click', () => {
+                    currentChapter = ch.id - 1;
+                    loadChapter();
+                    if(window.innerWidth <= 900 && isSidebarOpen) sidebarToggle.click();
+                });
+                chaptersList.appendChild(item);
+            });
+        }
+
+        function loadChapter(keepAudio = false) {
+            const ch = bookData.chapters[currentChapter];
+            if (!ch) return;
+
+            if (!keepAudio) {
+                audioPlayer.pause();
+                playIcon.style.display = 'block';
+                pauseIcon.style.display = 'none';
+                playBtn.classList.remove('active');
+            }
+            
+            let displayTitle = ch.title;
+            if (ch.title === "فصل") {
+                displayTitle = "الفصل " + getArabicOrdinal(ch.id - 2);
+            }
+            matnTitle.textContent = displayTitle;
+            matnSubtitle.textContent = ch.subtitle || '';
+            
+            const rawVerses = ch.text.split('\n').filter(v => v.trim());
+            matnText.innerHTML = '';
+            versesData = [];
+            
+            rawVerses.forEach((v, index) => {
+                const startTime = (ch.timestamps && ch.timestamps[index]) ? ch.timestamps[index] : index * 5; 
+                const endTime = (ch.timestamps && ch.timestamps[index+1]) ? ch.timestamps[index+1] : (ch._end || startTime + 5);
+                versesData.push({ start: startTime, end: endTime });
+
+                let formattedText = v;
+                if (ch.terms) {
+                    ch.terms.forEach(term => {
+                        const cleanWord = term.word.replace(/[\u064B-\u065F\u0670]/g, '');
+                        let regexStr = '';
+                        for (let char of cleanWord) {
+                            regexStr += char + '[\\u064B-\\u065F\\u0670]*';
+                        }
+                        const regex = new RegExp(`(${regexStr})`, 'g');
+                        
+                        let defText = term.def || "";
+                        if (typeof term.def === 'object') {
+                            defText = term.def[currentLang] || term.def['ar'] || "";
+                        }
+
+                        formattedText = formattedText.replace(regex, `<span class="highlight-term" data-def="${defText}">$1</span>`);
+                    });
+                }
+
+                const verseDiv = document.createElement('div');
+                verseDiv.className = 'verse-line';
+                verseDiv.id = `verse-${index}`;
+                verseDiv.innerHTML = formattedText;
+                
+                verseDiv.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('highlight-term')) {
+                        e.stopPropagation();
+                        const defText = e.target.dataset.def;
+                        if (isSidebarOpen) {
+                            sidebarDefText.textContent = defText;
+                            sidebarDefinition.classList.add('show');
+                            floatingDefOverlay.classList.remove('show');
+                            floatingDefBox.classList.remove('show');
+                        } else {
+                            floatingDefText.textContent = defText;
+                            floatingDefOverlay.classList.add('show');
+                            floatingDefBox.classList.add('show');
+                            sidebarDefinition.classList.remove('show');
+                        }
+                        return; 
+                    }
+                    if (bookData.audioSrc) {
+                        audioPlayer.currentTime = startTime;
+                        audioPlayer.play();
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        playBtn.classList.add('active');
+                    } else {
+                        verseDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+                
+                matnText.appendChild(verseDiv);
+            });
+
+            if (!keepAudio && bookData.audioSrc && versesData.length > 0) {
+                audioPlayer.currentTime = ch._start;
+            }
+
+            localStorage.setItem(`sullam_chapter_${bookId}`, currentChapter);
+            renderChapters(searchInput.value.trim());
+            
+            mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if (!keepAudio) {
+                progressFill.style.width = '0%';
+                progressText.textContent = '٠٪';
+            }
+        }
+
+        function syncChapterToTime() {
+            const t = audioPlayer.currentTime;
+            let idx = 0;
+            bookData.chapters.forEach((c, i) => { if (t >= c._switchAt) idx = i; });
+            if (idx !== currentChapter) {
+                currentChapter = idx;
+                loadChapter(true);
+            }
+        }
+
+        audioPlayer.ontimeupdate = () => {
+            if (!audioPlayer.duration) return;
+            if (!audioPlayer.paused) syncChapterToTime();
+            const currentTime = audioPlayer.currentTime;
+            const progress = (currentTime / audioPlayer.duration) * 100;
+            progressFill.style.width = progress + '%';
+            progressText.textContent = toArabicNumerals(Math.round(progress)) + '٪';
+
+            versesData.forEach((v, index) => {
+                const el = document.getElementById(`verse-${index}`);
+                if (el) {
+                    if (currentTime >= v.start && currentTime < v.end) {
+                        if (!el.classList.contains('active-verse')) {
+                            document.querySelectorAll('.verse-line').forEach(l => l.classList.remove('active-verse'));
+                            el.classList.add('active-verse');
+                            
+                            if (!isUserScrolling) {
+                                if (index === 0) {
+                                    mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+                                } else {
+                                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                }
+                            }
+                        }
+                    } else {
+                        el.classList.remove('active-verse');
+                    }
+                }
+            });
+        };
+
+        audioPlayer.onended = () => {
+            playIcon.style.display = 'block';
+            pauseIcon.style.display = 'none';
+            playBtn.classList.remove('active');
+            progressFill.style.width = '0%';
+            progressText.textContent = '٠٪';
+        };
+
+        playBtn.addEventListener('click', () => {
+            if (bookData.audioSrc) {
+                if (audioPlayer.paused) {
+                    if (audioPlayer.ended) {
+                        audioPlayer.currentTime = bookData.chapters[currentChapter]._start;
+                    }
+                    audioPlayer.play();
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                    playBtn.classList.add('active');
+                } else {
+                    audioPlayer.pause();
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    playBtn.classList.remove('active');
+                }
+            } else {
+                alert(translations[currentLang].noAudio);
+            }
+        });
+
+        progressBar.addEventListener('click', (e) => {
+            if (!audioPlayer.duration) return;
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const width = rect.width;
+            const percentage = clickX / width;
+            audioPlayer.currentTime = percentage * audioPlayer.duration;
+            syncChapterToTime();
+        });
+
+        searchInput.addEventListener('input', (e) => renderChapters(e.target.value.trim()));
+
+        function applyFontSize() {
+            document.documentElement.style.setProperty('--font-size', currentFontSize + 'px');
+            fontSizeValue.textContent = toArabicNumerals(currentFontSize);
+            fontSizeSlider.value = currentFontSize;
+            localStorage.setItem('sullam_fontSize', currentFontSize);
+        }
+        function applyLineHeight() {
+            document.documentElement.style.setProperty('--line-height', currentLineHeight);
+            lineHeightSlider.value = currentLineHeight;
+            localStorage.setItem('sullam_lineHeight', currentLineHeight);
+        }
+        function applyFont(font) {
+            currentFont = font;
+            matnText.style.fontFamily = `'${font}', serif`;
+            fontSelect.value = font;
+            localStorage.setItem('sullam_font', font);
+        }
+
+        fontDecrease.addEventListener('click', () => { if (currentFontSize > 18) { currentFontSize--; applyFontSize(); } });
+        fontIncrease.addEventListener('click', () => { if (currentFontSize < 40) { currentFontSize++; applyFontSize(); } });
+        fontSizeSlider.addEventListener('input', (e) => { currentFontSize = parseInt(e.target.value); applyFontSize(); });
+        lineHeightSlider.addEventListener('input', (e) => { currentLineHeight = parseFloat(e.target.value); applyLineHeight(); });
+        fontSelect.addEventListener('change', (e) => applyFont(e.target.value));
+
+        settingsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            settingsPanel.classList.toggle('show');
+        });
+        document.addEventListener('click', (e) => {
+            if (!settingsPanel.contains(e.target) && e.target !== settingsBtn) settingsPanel.classList.remove('show');
+        });
+
+        applyFontSize();
+        applyLineHeight();
+        applyFont(currentFont);
+        applyLanguage();
+        renderChapters();
+        loadChapter();
+    });
+    </script>
+</body>
+    </html>
