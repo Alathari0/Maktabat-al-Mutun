@@ -276,29 +276,29 @@
             position: fixed; bottom: 0; right: var(--sidebar-width); left: 0;
             height: var(--bottom-bar-height); background: var(--bg-card);
             border-top: 1px solid var(--border-color);
-            display: flex; align-items: center; justify-content: center; gap: 20px;
-            padding: 0 30px; z-index: 90;
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+            padding: 0 20px; z-index: 90;
             transition: right 0.3s ease, transform 0.3s ease;
         }
         .reading-bar.full-width { right: 0; }
         .reading-bar.hidden-bar { transform: translateY(100%); }
 
         .control-btn {
-            height: 44px; padding: 0 20px; border: 1px solid var(--border-color);
-            background: white; border-radius: 22px; cursor: pointer;
-            font-family: 'Cairo', sans-serif; font-size: 0.9rem; font-weight: 600;
+            height: 40px; padding: 0 15px; border: 1px solid var(--border-color);
+            background: white; border-radius: 20px; cursor: pointer;
+            font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 600;
             color: var(--text-primary); transition: 0.3s;
             display: flex; align-items: center; justify-content: center;
+            white-space: nowrap;
         }
         .control-btn:hover { background: var(--bg-primary); border-color: var(--accent-gold); }
         .control-btn.active { background: var(--accent-teal); color: white; border-color: var(--accent-teal); }
         
         .play-btn-icon {
-            width: 48px; height: 48px; padding: 0;
-            border-radius: 50%;
+            width: 44px; height: 44px; padding: 0; border-radius: 50%;
         }
         
-        .progress-container { flex: 1; max-width: 600px; display: flex; align-items: center; gap: 10px; }
+        .progress-container { flex: 1; max-width: 400px; display: flex; align-items: center; gap: 10px; }
         .progress-bar { flex: 1; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; position: relative; cursor: pointer; }
         .progress-fill { height: 100%; background: var(--accent-gold); width: 0%; transition: 0.1s linear; }
         .progress-text { font-family: 'Cairo', sans-serif; font-size: 0.8rem; color: var(--text-secondary); min-width: 40px; }
@@ -310,8 +310,9 @@
             .sidebar.open { transform: translateX(0); }
             .sidebar-toggle.open { right: 300px; }
             .main-content { right: 0; }
-            .reading-bar { right: 0; }
+            .reading-bar { right: 0; padding: 0 10px; gap: 8px; }
             .text-container { padding: 20px; }
+            .control-btn { padding: 0 10px; font-size: 0.75rem; }
         }
     </style>
 </head>
@@ -392,6 +393,7 @@
             </div>
         </main>
 
+        <!-- Barre de lecture avec nouveaux boutons -->
         <div class="reading-bar" id="readingBar">
             <button class="control-btn play-btn-icon" id="playBtn">
                 <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -402,6 +404,9 @@
                     <rect x="14" y="4" width="4" height="16"></rect>
                 </svg>
             </button>
+            
+            <button class="control-btn" id="speedBtn" title="Vitesse de lecture">1x</button>
+            <button class="control-btn" id="loopBtn" title="Répéter">تكرار</button>
             
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
@@ -1798,6 +1803,10 @@
         const progressFill = document.getElementById('progressFill');
         const progressText = document.getElementById('progressText');
         
+        // Nouveaux boutons
+        const speedBtn = document.getElementById('speedBtn');
+        const loopBtn = document.getElementById('loopBtn');
+        
         const settingsBtn = document.getElementById('settingsBtn');
         const settingsPanel = document.getElementById('settingsPanel');
         const fontSelect = document.getElementById('fontSelect');
@@ -1833,6 +1842,14 @@
         let isSidebarOpen = true;
         let currentLang = localStorage.getItem('sullam_lang') || 'ar';
 
+        // --- VARIABLES VITESSE ET BOUCLE ---
+        let currentSpeedIndex = 0;
+        const speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
+        
+        let loopMode = 0; // 0 = off, 1 = verse, 2 = chapter
+        let activeVerseIndex = 0;
+
+        // --- GESTION BISMILLAH OVERLAY ---
         const dismissOverlay = () => {
             if (!overlay.classList.contains('hidden')) {
                 overlay.classList.add('hidden');
@@ -1843,6 +1860,7 @@
         overlay.addEventListener('click', dismissOverlay);
         overlay.addEventListener('touchstart', dismissOverlay, { passive: true });
 
+        // --- GESTION DU SCROLL MANUEL ---
         let isUserScrolling = false;
         let userScrollTimeout;
 
@@ -1858,10 +1876,34 @@
         mainContent.addEventListener('touchmove', handleUserScroll, { passive: true });
         mainContent.addEventListener('mousedown', handleUserScroll);
 
+        // --- INITIALISATION ---
         document.title = `Lecture | ${bookData.titleAr}`;
         sidebarBookTitle.textContent = bookData.titleAr;
         audioPlayer.src = bookData.audioSrc;
 
+        // --- BOUTON VITESSE ---
+        speedBtn.addEventListener('click', () => {
+            currentSpeedIndex = (currentSpeedIndex + 1) % speeds.length;
+            audioPlayer.playbackRate = speeds[currentSpeedIndex];
+            speedBtn.textContent = speeds[currentSpeedIndex] + 'x';
+        });
+
+        // --- BOUTON BOUCLE ---
+        loopBtn.addEventListener('click', () => {
+            loopMode = (loopMode + 1) % 3;
+            if (loopMode === 0) {
+                loopBtn.textContent = 'تكرار';
+                loopBtn.classList.remove('active');
+            } else if (loopMode === 1) {
+                loopBtn.textContent = 'تكرار الآية';
+                loopBtn.classList.add('active');
+            } else {
+                loopBtn.textContent = 'تكرار الفصل';
+                loopBtn.classList.add('active');
+            }
+        });
+
+        // --- CALCUL DES BORNES AUDIO ---
         (function computeBounds() {
             const chs = bookData.chapters;
             chs.forEach((ch, i) => {
@@ -2020,6 +2062,7 @@
             const rawVerses = ch.text.split('\n').filter(v => v.trim());
             matnText.innerHTML = '';
             versesData = [];
+            activeVerseIndex = 0; // Réinitialisation de l'index actif
             
             rawVerses.forEach((v, index) => {
                 const startTime = (ch.timestamps && ch.timestamps[index]) ? ch.timestamps[index] : index * 5; 
@@ -2114,6 +2157,23 @@
             progressFill.style.width = progress + '%';
             progressText.textContent = toArabicNumerals(Math.round(progress)) + '٪';
 
+            // --- LOGIQUE DE BOUCLE ---
+            if (loopMode === 1 && versesData[activeVerseIndex]) {
+                // Boucle du verset en cours
+                const v = versesData[activeVerseIndex];
+                if (currentTime >= v.end) {
+                    audioPlayer.currentTime = v.start;
+                    return; // On sort pour ne pas exécuter le reste ce cycle
+                }
+            } else if (loopMode === 2) {
+                // Boucle du chapitre entier
+                const ch = bookData.chapters[currentChapter];
+                if (ch && currentTime >= ch._end) {
+                    audioPlayer.currentTime = ch._start;
+                    return;
+                }
+            }
+
             versesData.forEach((v, index) => {
                 const el = document.getElementById(`verse-${index}`);
                 if (el) {
@@ -2121,6 +2181,7 @@
                         if (!el.classList.contains('active-verse')) {
                             document.querySelectorAll('.verse-line').forEach(l => l.classList.remove('active-verse'));
                             el.classList.add('active-verse');
+                            activeVerseIndex = index; // Mise à jour de l'index pour la boucle
                             
                             if (!isUserScrolling) {
                                 if (index === 0) {
@@ -2219,4 +2280,4 @@
     });
     </script>
 </body>
-</html>
+    </html>
