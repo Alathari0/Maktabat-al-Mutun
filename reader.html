@@ -791,6 +791,7 @@
         let currentSpeedIndex = 0;
         const speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
         let activeVerseIndex = 0;
+        let suppressSyncUntil = 0;
 
         const dismissOverlay = () => {
             if (!overlay.classList.contains('hidden')) {
@@ -1074,12 +1075,21 @@
                         return; 
                     }
                     if (audioPlayer.src && audioPlayer.src !== window.location.href) {
+    // Empêche le sync de changer de chapitre pendant le seek
+                        suppressSyncUntil = Date.now() + 2000;
+    
+                        audioPlayer.pause();
                         audioPlayer.currentTime = startTime;
-                        audioPlayer.play();
+    
+                        const playPromise = audioPlayer.play();
+                        if (playPromise !== undefined) {
+                            playPromise.catch(err => console.log('Playback error:', err));
+                        }
+    
                         playIcon.style.display = 'none';
                         pauseIcon.style.display = 'block';
                         playBtn.classList.add('active');
-                    } else {
+                } else {
                         verseDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     }
                 });
@@ -1103,6 +1113,7 @@
         }
 
         function syncChapterToTime() {
+            if (Date.now() < suppressSyncUntil) return;
             const t = audioPlayer.currentTime;
             let idx = 0;
             bookData.chapters.forEach((c, i) => { if (t >= c._switchAt) idx = i; });
