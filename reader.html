@@ -90,13 +90,23 @@
         
         .sidebar-header { padding: 15px; border-bottom: 1px solid var(--border-color); }
         
+        /* Bouton Menu en haut de la sidebar */
+        .menu-btn-top {
+            display: flex; align-items: center; gap: 8px;
+            width: 100%; padding: 8px 12px; margin-bottom: 15px;
+            background: var(--bg-primary); border: 1px solid var(--border-color);
+            border-radius: 8px; cursor: pointer; color: var(--text-primary);
+            font-family: 'Cairo', sans-serif; font-weight: 600; font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .menu-btn-top:hover { border-color: var(--accent-gold); background: white; }
+
         .sidebar-book-title {
             font-family: 'Aref Ruqaa', serif;
             font-size: 1.5rem;
             color: var(--accent-red);
             text-align: center;
             margin-bottom: 15px;
-            padding-right: 45px;
             padding-bottom: 10px;
             border-bottom: 1px dashed var(--border-color);
         }
@@ -335,6 +345,14 @@
 
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
+                <button class="menu-btn-top" id="menuBtnTop">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                    القائمة
+                </button>
                 <div class="sidebar-book-title" id="sidebarBookTitle">...</div>
                 <div class="search-box">
                     <input type="text" id="searchInput" placeholder="ابحث في النص...">
@@ -393,7 +411,6 @@
             </div>
         </main>
 
-        <!-- Barre de lecture avec nouveaux boutons -->
         <div class="reading-bar" id="readingBar">
             <button class="control-btn play-btn-icon" id="playBtn">
                 <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -1765,6 +1782,186 @@
  أَمْرًا نَعِزُّ بِهِ فِي خَيرِ مُعْتَصَمِ`
                 }
             ]
+        },
+        "haiyah": {
+            titleAr: "حائية ابن أبي داود في السنة",
+            audioSrc: "",
+            chapters: [
+                {
+                    id: 1, title: "حائية ابن أبي داود في السنة", subtitle: "",
+                    context: { ar: "", fr: "", en: "" },
+                    timestamps: [], terms: [],
+                    text: `تمسك بحبلِ الله وأتبعِ الهُدى 
+ولا تكُ بدعيا لعلك تُفلحُ
+ودنْ بكتابِ الله والسننِ التي 
+أتت عنْ رسول الله تنجو وتربحُ
+وقل غيرُ مخلوقٍ كلام مليكنا 
+بذلك دان الأتقياءُ وأفصحوا
+ولا تكُ في القرآن بالوقف قائلاً 
+كما قال أتْباعٌ لجهمٍ وأسجحُوا
+ولا تقل القرآن خلْقٌ قرأْتُهُ 
+فإن كلام اللهِ باللفظ يُوضحُ
+وقل يتجلى الله للخلقِ جهرةً 
+كما البدر لا يخفى وربك أوضحُ
+وليس بمولدٍ وليس بوالدٍ 
+وليس له شِبْهٌ تعالى المُسبحُ
+وقد يُنكِر الجهمي هذا وَعِنْدَنَا 
+بمصداقِ ما قلنا حديثٌ مصرحُ
+رواه جريرٌ عن مقالِ مُحمدٍ 
+فقلُ مِثل ما قد قال في ذاك تنْجحُ
+وقد ينكرُ الجهمي أيضاً يمينهُ 
+وكِلتا يديه بالفواضلِ تنْفحُ
+وقل ينزلُ الجبارُ في كلِّ ليلةٍ 
+بلا كيفَ جلَّ الواحدُ المُتمَدحُ
+إلى طبقِ الدنيا يمُنُّ بفضلهِ 
+فتفرجُ أبواب السماءِ وتُفتحُ
+يقولُ أَلا مُستغفرٌ يَلقَ غافراً 
+ومُستمنحٌ خيراً ورِزْقاً فُيمنحُ
+روى ذاك قومٌ لا يردُّ حديثُهم 
+ألا خابَ قومٌ كذبوهم وقُبِّحوا
+وقل: إنَّ خير النَّاسِ بعد محمَّدٍ 
+وزيراهُ قدَماً ثم عثمانُ الارجَحُ
+ورابعهُمْ خيرُ البريَّة بعدهُم 
+عليٌّ حليفُ الخيرِ بالخيرِ مُنْجِحُ
+وإنَّهم للرَّهطُ لا ريبَ فيهمُ 
+على نُجبِ الفردوسِ بالنُّور تَسرحُ
+سعيدٌ وسعدٌ وابن عوفٍ وطلحةٌ 
+وعامرُ فهرٍ والزبيرُ الممدَّح
+وقل خير قولٍ في الصحابة كلِّهم 
+ولا تك طعَّاناً تعيبُ وتجرحُ
+فقد نطقَ الوحيُ المبين بفضلِهم 
+وفي الفتح آيٌ للصَّحابةِ تمدحُ
+وبالقدرِ المقدورِ أيقِن فإنَّه 
+دعامةُ عقدِ الدِّين والدِّينُ أفيحُ
+ولا تُنكِرَنْ جهلاً نكيراً ومُنكراً 
+ولا الحوْضَ والِميزانَ انك تُنصحُ
+وقُلْ يُخرجُ اللهُ الْعظيمُ بِفَضلِهِ 
+مِنَ النارِ أجْساداً مِنَ الفَحْمِ تُطرحُ
+عَلى النهرِ في الفِرْدوسِ تَحْيَا بِمَائِهِ 
+كَحِبِّ حَمِيلِ السَّيْلِ إذْ جَاءَ يَطْفَحُ
+وإن رَسُولَ اللهِ للخَلْقِ شَافِعٌ 
+وقُلْ في عَذابِ القَبْرِ حَقّ موَضحُ
+ولاَ تُكْفِرنْ أَهلَ الصلاةِ وإِنْ عَصَوْا 
+فَكُلهُمُ يَعْصِي وذُو العَرشِ يَصفَحُ
+ولَا تَعتقِدْ رأيَ الْخَوَارجِ إِنهُ 
+مقَالٌ لَمنْ يَهواهُ يُردي ويَفْضَحُ
+ولا تكُ مُرْجيًّا لَعُوبا بدينهِ 
+ألاَ إِنمَا المُرْجِي بِالدينِ يَمْزحُ
+وقلْ إنمَا الإِيمانُ قولٌ ونِيةٌ 
+وفعلٌ عَلَى قولِ النبِي مُصَرحُ
+ويَنْقُصُ طوراً بالمَعَاصِي وتَارةً 
+بِطَاعَتِهِ يَمْنَى وفي الوَزْنِ يَرْجَحُ
+ودعْ عَنْكَ آراءَ الرجالِ وقَوْلَهُمْ 
+فقولُ رسولِ اللهِ أزكَى وأَشْرحُ
+ولا تَكُ مِن قوْمٍ تلهوْا بدينِهِمْ 
+فَتَطْعَنَ في أهلِ الحَديثِ وتقدحُ
+إِذَا مَا اعْتقدْت الدهْرَ يا صَاحِ هذهِ 
+فأَنْت عَلَى خَيْرٍ تبيتُ وتُصْبِحُ`
+                }
+            ]
+        },
+        "in-massana": {
+            titleAr: "إِن مسّنا الضّر أو ضاقت بنا الحيل",
+            audioSrc: "",
+            chapters: [
+                {
+                    id: 1, title: "إِن مسّنا الضّر أو ضاقت بنا الحيل", subtitle: "",
+                    context: { ar: "", fr: "", en: "" },
+                    timestamps: [], terms: [],
+                    text: `إِن مسّنا الضّر أو ضاقت بنا الحيل
+فلن يخيب لنا في ربنا أمل
+وإِن أناخت بنا البلوى فإِن لنا
+ربّا يحولها عنا فتنتقل
+الله في كل خطب حسبنا وكفى
+إليه نرفع شكوانا ونبتهل
+من ذا نلوذ به في كشف كربتنا
+ومن عليه سوى الرحمن نتكل
+وكيف يرجى سوى الرحمن من أحد
+وفي حياض نداه النَّهل والعَلَل
+لا يرتجى الخير إلا من لدنه ولا
+لغيره يتوقى الحادث الجلل
+خزائن الله تغني كلَّ مفتقر ٍ
+وفي يد الله للسؤال ما سألوا
+وسائل الله ما زالت مسائله
+مقبولة ما لها رد ولا ملل
+فافزع إلى الله واقرع باب رحمته
+فهو الرجاء لمن أعيت به السبل
+وأحسن الظن في مولاك وارض بما
+أولاك ينحل عنك البؤس والوجل
+وإن أصابك عسر فانتظر فرجا
+فالعسر باليسر مقرون ومتصل
+وانظر إلى قوله: ادعوني استجب لكُمُ
+فذاك قول صحيح ماله بدل
+كم أنقذ الله مضطراً برحمته
+وكم أنال ذوي الآمال ما أملوا
+يا مالك الملك فارفع ما ألمّ بنا
+فما لنا بتولي دفعه قِبَلُ
+ضاق الخناق فنفسي ضيقة عَجْلَى
+بنا فأَنَفُع شيء عندنا العَجَلُ
+وحل عقدة مَحْل حلّ ساحتنا
+بضرّه عمت الأمصار والحلل
+وقُطِّعَتْ منه أرحام لشدته
+فما لها اليوم غير الله من يصل
+وأهمل الخِل فيه حق صاحبه
+الأدنى وضاقت على كلٍّ به السُبلُ
+فربَّ طفل وشيخ عاجز هَرِم
+أمست مدامعه في الخدّ تنهمل
+وبات يرعى نجوم الليل من قلق
+وقلبه فيه نار الجوع تشتعل
+أمسى يعج مِنَ البلوى إِليكَ وَمِن
+أحواله عندك التفصيل والجمل
+فأنت أكرم من يُدعى وأرحم مَنْ
+يُرجى وأمرك فيما شئت ممتثل
+فلا ملاذ ولا ملجأ سواك ولا
+إِلاّ إِليك لحي عنك مرتحل
+فاشمل عبادك بالخيرات إنهم
+على الضرورة والشكوى قد اشتملوا
+واسق البلاد بغيث مسبل غَدَقٍ
+مبارك مُرجَحِن مزنه هطل
+سح عميم ملث القطر ملتعقِ
+لرعده في هوامي سحبه زَجَلُ
+تكسى به الأرض ألواناً منمنمة
+بها تعود بها أحوالها الأُوَلُ
+ويصبح الروض مخضرا ومبتسما
+من النبات عليه الوشي والحُلَلُ
+وتخصب الأرض في شام وفي يمن
+به وتحيا سهول الأرض والجبلُ
+يارب عطفاً فإن المسلمين معاً
+مما يقاسون في أكبادهم شعل
+وقد شكوا كل ما لاقوه من ضرر
+إليك يا مالك الأملاك وابتهلوا
+فلا يردك عن تحويل ما طلبوا
+جهل لذاك ولا عجز ولا بخل
+يارب وانصر جنود المسلمين على
+أعدائهم وأعنهم أينما نزلوا
+وفلّ حد زمان جار حتى غدا
+يدني الرفيع ويستعلي به السِفَلُ
+يارب فارحم مسيئاً مذنبا عظُمت
+منه المأثِم والعصيان والزلل
+قد أثقل الذنب والأوزار عاتقه
+وعن حميد المساعي عاقه الكسل
+ولا تسوّد له وجها إذا غشيت
+وجوه أهل المعاصي من لظى ظلل
+أستغفر الله من قولي ومن عملي
+إني امْرؤ ساء مني القول والعمل
+ولم أقدم لنفسي قط صالحة
+يحط عني من وزري بها الثقل
+يا خجلتي من عتاب الله يوم غدٍ
+إن قال خالفت أمري أيها الرجل
+علمت ما علم الناجون واتصلوا
+به إليَّ ولم تعمل بما عملوا
+يارب فاغفر ذنوبي كلها كرماً
+فإنني اليوم منها خائف وَجِلُ
+واغفر لأهل ودادي كل ما اكتسبوا
+وحط عنهم من الآثام ما احتملوا
+واعمم بفضلك كل المؤمنين وتُبْ
+عليهم وتقبَّلْ كل ما فعلوا
+وصل رب على المختار من مضر
+محمد خير مَنْ يحفى وينتعل
+وآله الغر والأصحاب عن طرف
+فإنهم غُرر الإسلام والحجل`
+                }
+            ]
         }
     };
     </script>
@@ -1784,6 +1981,7 @@
         const app = document.getElementById('appContainer');
         const sidebar = document.getElementById('sidebar');
         const sidebarToggle = document.getElementById('sidebarToggle');
+        const menuBtnTop = document.getElementById('menuBtnTop');
         const mainContent = document.getElementById('mainScroll');
         const readingBar = document.getElementById('readingBar');
         const contextBtn = document.getElementById('contextBtn');
@@ -1803,7 +2001,6 @@
         const progressFill = document.getElementById('progressFill');
         const progressText = document.getElementById('progressText');
         
-        // Nouveaux boutons
         const speedBtn = document.getElementById('speedBtn');
         const loopBtn = document.getElementById('loopBtn');
         
@@ -1842,14 +2039,12 @@
         let isSidebarOpen = true;
         let currentLang = localStorage.getItem('sullam_lang') || 'ar';
 
-        // --- VARIABLES VITESSE ET BOUCLE ---
         let currentSpeedIndex = 0;
         const speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
         
-        let loopMode = 0; // 0 = off, 1 = verse, 2 = chapter
+        let loopMode = 0; 
         let activeVerseIndex = 0;
 
-        // --- GESTION BISMILLAH OVERLAY ---
         const dismissOverlay = () => {
             if (!overlay.classList.contains('hidden')) {
                 overlay.classList.add('hidden');
@@ -1860,7 +2055,6 @@
         overlay.addEventListener('click', dismissOverlay);
         overlay.addEventListener('touchstart', dismissOverlay, { passive: true });
 
-        // --- GESTION DU SCROLL MANUEL ---
         let isUserScrolling = false;
         let userScrollTimeout;
 
@@ -1876,19 +2070,22 @@
         mainContent.addEventListener('touchmove', handleUserScroll, { passive: true });
         mainContent.addEventListener('mousedown', handleUserScroll);
 
-        // --- INITIALISATION ---
         document.title = `Lecture | ${bookData.titleAr}`;
         sidebarBookTitle.textContent = bookData.titleAr;
         audioPlayer.src = bookData.audioSrc;
 
-        // --- BOUTON VITESSE ---
+        // --- GESTION DU BOUTON MENU EN HAUT ---
+        menuBtnTop.addEventListener('click', () => {
+            sidebarToggle.click();
+        });
+
+        // --- GESTION DES BOUTONS ---
         speedBtn.addEventListener('click', () => {
             currentSpeedIndex = (currentSpeedIndex + 1) % speeds.length;
             audioPlayer.playbackRate = speeds[currentSpeedIndex];
             speedBtn.textContent = speeds[currentSpeedIndex] + 'x';
         });
 
-        // --- BOUTON BOUCLE ---
         loopBtn.addEventListener('click', () => {
             loopMode = (loopMode + 1) % 3;
             if (loopMode === 0) {
@@ -1903,7 +2100,6 @@
             }
         });
 
-        // --- CALCUL DES BORNES AUDIO ---
         (function computeBounds() {
             const chs = bookData.chapters;
             chs.forEach((ch, i) => {
@@ -2017,28 +2213,47 @@
             }
         });
 
-        function renderChapters(filter = '') {
+        // --- LOGIQUE DE LA BARRE LATÉRALE ---
+        function renderSidebar(filter = '') {
             chaptersList.innerHTML = '';
-            const filtered = bookData.chapters.filter(ch => !filter || ch.title.includes(filter) || ch.text.includes(filter));
             
-            filtered.forEach(ch => {
-                const item = document.createElement('div');
-                item.className = 'chapter-item' + (ch.id - 1 === currentChapter ? ' active' : '');
+            // Si le livre a plus d'un chapitre (comme Sullam), on affiche les chapitres
+            if (bookData.chapters.length > 1) {
+                const filtered = bookData.chapters.filter(ch => !filter || ch.title.includes(filter) || ch.text.includes(filter));
                 
-                let displayNum = ch.id < 3 && bookId === 'sullam' ? '٠' : toArabicNumerals(ch.id - (bookId === 'sullam' ? 2 : 1));
-                let displayTitle = ch.title;
-                if (ch.title === "فصل") {
-                    displayTitle = "الفصل " + getArabicOrdinal(ch.id - 2);
-                }
+                filtered.forEach(ch => {
+                    const item = document.createElement('div');
+                    item.className = 'chapter-item' + (ch.id - 1 === currentChapter ? ' active' : '');
+                    
+                    let displayNum = ch.id < 3 && bookId === 'sullam' ? '٠' : toArabicNumerals(ch.id - (bookId === 'sullam' ? 2 : 1));
+                    let displayTitle = ch.title;
+                    if (ch.title === "فصل") {
+                        displayTitle = "الفصل " + getArabicOrdinal(ch.id - 2);
+                    }
 
-                item.innerHTML = `<div class="num">${displayNum}</div><div class="name">${displayTitle}</div>`;
-                item.addEventListener('click', () => {
-                    currentChapter = ch.id - 1;
-                    loadChapter();
-                    if(window.innerWidth <= 900 && isSidebarOpen) sidebarToggle.click();
+                    item.innerHTML = `<div class="num">${displayNum}</div><div class="name">${displayTitle}</div>`;
+                    item.addEventListener('click', () => {
+                        currentChapter = ch.id - 1;
+                        loadChapter();
+                        if(window.innerWidth <= 900 && isSidebarOpen) sidebarToggle.click();
+                    });
+                    chaptersList.appendChild(item);
                 });
-                chaptersList.appendChild(item);
-            });
+            } else {
+                // Si le livre n'a qu'un seul chapitre, on affiche la liste des autres livres
+                const otherBooks = Object.keys(booksDatabase).filter(id => id !== bookId);
+                
+                otherBooks.forEach(id => {
+                    const b = booksDatabase[id];
+                    const item = document.createElement('div');
+                    item.className = 'chapter-item';
+                    item.innerHTML = `<div class="name">${b.titleAr}</div>`;
+                    item.addEventListener('click', () => {
+                        window.location.href = `reader.html?book=${id}`;
+                    });
+                    chaptersList.appendChild(item);
+                });
+            }
         }
 
         function loadChapter(keepAudio = false) {
@@ -2062,7 +2277,7 @@
             const rawVerses = ch.text.split('\n').filter(v => v.trim());
             matnText.innerHTML = '';
             versesData = [];
-            activeVerseIndex = 0; // Réinitialisation de l'index actif
+            activeVerseIndex = 0; 
             
             rawVerses.forEach((v, index) => {
                 const startTime = (ch.timestamps && ch.timestamps[index]) ? ch.timestamps[index] : index * 5; 
@@ -2129,7 +2344,7 @@
             }
 
             localStorage.setItem(`sullam_chapter_${bookId}`, currentChapter);
-            renderChapters(searchInput.value.trim());
+            renderSidebar(searchInput.value.trim());
             
             mainContent.scrollTo({ top: 0, behavior: 'smooth' });
             
@@ -2157,16 +2372,13 @@
             progressFill.style.width = progress + '%';
             progressText.textContent = toArabicNumerals(Math.round(progress)) + '٪';
 
-            // --- LOGIQUE DE BOUCLE ---
             if (loopMode === 1 && versesData[activeVerseIndex]) {
-                // Boucle du verset en cours
                 const v = versesData[activeVerseIndex];
                 if (currentTime >= v.end) {
                     audioPlayer.currentTime = v.start;
-                    return; // On sort pour ne pas exécuter le reste ce cycle
+                    return; 
                 }
             } else if (loopMode === 2) {
-                // Boucle du chapitre entier
                 const ch = bookData.chapters[currentChapter];
                 if (ch && currentTime >= ch._end) {
                     audioPlayer.currentTime = ch._start;
@@ -2181,7 +2393,7 @@
                         if (!el.classList.contains('active-verse')) {
                             document.querySelectorAll('.verse-line').forEach(l => l.classList.remove('active-verse'));
                             el.classList.add('active-verse');
-                            activeVerseIndex = index; // Mise à jour de l'index pour la boucle
+                            activeVerseIndex = index; 
                             
                             if (!isUserScrolling) {
                                 if (index === 0) {
@@ -2237,7 +2449,7 @@
             syncChapterToTime();
         });
 
-        searchInput.addEventListener('input', (e) => renderChapters(e.target.value.trim()));
+        searchInput.addEventListener('input', (e) => renderSidebar(e.target.value.trim()));
 
         function applyFontSize() {
             document.documentElement.style.setProperty('--font-size', currentFontSize + 'px');
@@ -2275,7 +2487,7 @@
         applyLineHeight();
         applyFont(currentFont);
         applyLanguage();
-        renderChapters();
+        renderSidebar();
         loadChapter();
     });
     </script>
