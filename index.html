@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مكتبة المتون</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
 
         :root {
             --bg-primary: #f4efe8;
@@ -28,9 +28,11 @@
             background-size: 20px 20px;
             color: var(--text-primary);
             min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* ===== HEADER COMPACT & STICKY ===== */
+        /* ===== HEADER ===== */
         .header {
             background: rgba(244, 239, 232, 0.95);
             backdrop-filter: blur(10px);
@@ -45,14 +47,12 @@
             top: 0;
             z-index: 100;
         }
-
-        .header-title { 
-            font-family: 'Aref Ruqaa', serif; 
-            font-size: 2rem; 
-            color: var(--accent-red); 
+        .header-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2rem;
+            color: var(--accent-red);
             margin: 0;
         }
-
         .header-controls {
             display: flex;
             gap: 15px;
@@ -60,28 +60,22 @@
             max-width: 400px;
             align-items: center;
         }
-        
-        .search-box {
-            flex: 1;
-            position: relative;
-        }
+        .search-box { flex: 1; position: relative; }
         .search-box input {
-            width: 100%; 
+            width: 100%;
             padding: 10px 40px 10px 15px;
-            border: 1px solid var(--border-color); 
+            border: 1px solid var(--border-color);
             border-radius: 25px;
-            font-family: 'Cairo', sans-serif; 
+            font-family: 'Cairo', sans-serif;
             font-size: 0.95rem;
-            background: white; 
+            background: white;
             transition: 0.3s;
         }
-        .search-box input:focus { 
-            outline: none; 
-            border-color: var(--accent-gold); 
-            box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.2); 
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.2);
         }
-        
-        /* Icône loupe SVG */
         .search-box::after {
             content: '';
             position: absolute;
@@ -98,7 +92,9 @@
 
         /* ===== GALERIE ===== */
         .gallery-container {
+            flex: 1;
             max-width: 1200px;
+            width: 100%;
             margin: 40px auto;
             padding: 0 20px;
             display: grid;
@@ -106,7 +102,6 @@
             gap: 30px;
         }
 
-        /* ===== CARTE LIVRE ===== */
         .book-card {
             background: var(--bg-card);
             border-radius: 15px;
@@ -120,7 +115,8 @@
             text-decoration: none;
             color: inherit;
             position: relative;
-            outline: 2px solid transparent; outline-offset: -6px;
+            outline: 2px solid transparent;
+            outline-offset: -6px;
         }
         .book-card:hover {
             transform: translateY(-5px);
@@ -128,7 +124,7 @@
             outline-color: var(--accent-gold);
         }
 
-        /* ===== COUVERTURE CSS GÉOMÉTRIQUE ===== */
+        /* ===== COUVERTURE CSS ===== */
         .book-cover {
             width: 100%;
             aspect-ratio: 3 / 4;
@@ -144,12 +140,11 @@
             border-radius: 4px;
             box-shadow: inset 0 0 0 2px var(--bg-card), inset 0 0 0 4px var(--accent-gold);
         }
-
         .book-cover::before {
             content: '';
             position: absolute;
             inset: 12px;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 0% 0%, transparent 18px, rgba(194,167,111,0.15) 18px, rgba(194,167,111,0.15) 19px, transparent 19px),
                 radial-gradient(circle at 100% 0%, transparent 18px, rgba(194,167,111,0.15) 18px, rgba(194,167,111,0.15) 19px, transparent 19px),
                 radial-gradient(circle at 0% 100%, transparent 18px, rgba(194,167,111,0.15) 18px, rgba(194,167,111,0.15) 19px, transparent 19px),
@@ -160,20 +155,6 @@
             pointer-events: none;
             z-index: 1;
         }
-
-        .book-cover::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
-            width: 60%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
-            opacity: 0.4;
-            z-index: 1;
-        }
-
         .book-card:nth-child(even) .book-cover {
             background: linear-gradient(135deg, #4a1818 0%, var(--accent-red) 100%);
         }
@@ -184,7 +165,6 @@
             text-align: center;
             width: 100%;
         }
-
         .cover-ornament {
             color: var(--accent-gold);
             font-size: 1.2rem;
@@ -192,19 +172,17 @@
             letter-spacing: 3px;
             opacity: 0.9;
         }
-
         .cover-title {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 2.4rem;
-    color: var(--accent-gold);
-    line-height: 1.4;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
-    margin-bottom: 15px;
-    padding: 0 5px;
-    word-break: break-word;
-    font-weight: 700;
-}
-
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            margin-bottom: 15px;
+            padding: 0 5px;
+            word-break: break-word;
+            font-weight: 700;
+        }
         .cover-divider {
             display: flex;
             align-items: center;
@@ -213,7 +191,6 @@
             margin: 12px 0;
             color: var(--accent-gold);
         }
-
         .cover-divider::before,
         .cover-divider::after {
             content: '';
@@ -223,20 +200,14 @@
             background: var(--accent-gold);
             opacity: 0.6;
         }
-
-        .cover-divider-icon {
-            font-size: 0.9rem;
-            opacity: 0.9;
-        }
-
+        .cover-divider-icon { font-size: 0.9rem; opacity: 0.9; }
         .cover-author {
-    font-family: 'Cairo', sans-serif;
-    font-size: 1.05rem;
-    color: rgba(255, 255, 255, 0.95);
-    line-height: 1.4;
-    margin-top: 10px;
-}
-
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.4;
+            margin-top: 10px;
+        }
         .cover-type {
             position: absolute;
             bottom: 25px;
@@ -251,150 +222,201 @@
             z-index: 2;
         }
 
-/* ===== INFOS DU LIVRE (bouton uniquement) ===== */
-.book-info {
-    padding: 15px 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.book-action-btn {
-    background: var(--accent-teal);
-    color: white;
-    padding: 10px 25px;
-    border-radius: 22px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    display: inline-flex; align-items: center; gap: 6px;
-    transition: 0.2s;
-    width: 100%;
-    justify-content: center;
-}
-.book-card:hover .book-action-btn { background: var(--accent-gold); }
+        /* ===== BOUTON LIRE ===== */
+        .book-info {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .book-action-btn {
+            background: var(--accent-teal);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 22px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+            width: 100%;
+            justify-content: center;
+        }
+        .book-card:hover .book-action-btn { background: var(--accent-gold); }
 
         /* ===== FOOTER ===== */
         .footer {
-            text-align: center; padding: 30px; margin-top: 50px;
+            text-align: center;
+            padding: 25px 20px;
             border-top: 1px solid var(--border-color);
-            font-family: 'Cairo', sans-serif; color: var(--text-secondary); font-size: 0.9rem;
+            font-family: 'Cairo', sans-serif;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            background: rgba(244, 239, 232, 0.5);
         }
+        .footer-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .suggest-btn-footer {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px dashed var(--accent-gold);
+            color: var(--accent-gold);
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .suggest-btn-footer:hover {
+            background: var(--accent-gold);
+            color: white;
+            border-style: solid;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(3px);
+        }
+        .modal-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .modal-content {
+            background: var(--bg-card);
+            width: 90%;
+            max-width: 550px;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            border: 2px solid var(--accent-gold);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUp 0.3s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+        .modal-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.8rem;
+            color: var(--accent-red);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .modal-subtitle {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        /* ===== FORMULAIRE ===== */
+        .suggest-form { display: flex; flex-direction: column; gap: 12px; }
+        .form-label {
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+        .form-input {
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            background: white;
+            transition: 0.2s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.15);
+        }
+        .form-submit-btn {
+            padding: 12px;
+            background: var(--accent-teal);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .form-submit-btn:hover { background: var(--accent-gold); }
+        .form-submit-btn.secondary { background: var(--accent-red); }
+        .form-submit-btn.secondary:hover { background: #a00000; }
+
+        .suggest-divider {
+            text-align: center;
+            color: var(--text-secondary);
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem;
+            margin: 20px 0 15px;
+            position: relative;
+        }
+        .suggest-divider::before,
+        .suggest-divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--border-color);
+        }
+        .suggest-divider::before { right: 0; }
+        .suggest-divider::after { left: 0; }
+        .suggest-youtube { display: flex; flex-direction: column; gap: 12px; }
 
         /* ===== RESPONSIVE ===== */
         @media (max-width: 600px) {
-            .header {
-                padding: 0 15px;
-                height: 65px;
-            }
-            .header-title {
-                font-size: 1.4rem;
-            }
-            .header-controls {
-                max-width: 200px;
-            }
+            .header { padding: 0 15px; height: 65px; }
+            .header-title { font-size: 1.4rem; }
+            .header-controls { max-width: 200px; }
+            .cover-title { font-size: 1.7rem; }
         }
-
-        /* ===== FOOTER ===== */
-.footer {
-    text-align: center; padding: 30px 20px; margin-top: 50px;
-    border-top: 1px solid var(--border-color);
-    font-family: 'Cairo', sans-serif; color: var(--text-secondary); font-size: 0.9rem;
-}
-.footer-content {
-    display: flex; align-items: center; justify-content: center;
-    gap: 20px; flex-wrap: wrap;
-}
-.suggest-btn-footer {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 16px; background: transparent;
-    border: 1px dashed var(--accent-gold);
-    color: var(--accent-gold); border-radius: 20px;
-    font-family: 'Cairo', sans-serif; font-size: 0.85rem;
-    font-weight: 600; cursor: pointer; transition: 0.2s;
-}
-.suggest-btn-footer:hover {
-    background: var(--accent-gold); color: white; border-style: solid;
-}
-
-/* ===== MODAL SUGGESTION ===== */
-.modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-    display: none; align-items: center; justify-content: center; z-index: 2000;
-    backdrop-filter: blur(3px);
-}
-.modal-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-.modal-content {
-    background: var(--bg-card); width: 90%; max-width: 500px;
-    border-radius: 15px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-    border: 2px solid var(--accent-gold); position: relative;
-    animation: slideUp 0.3s ease;
-}
-@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-.modal-close {
-    position: absolute; top: 15px; left: 15px;
-    background: none; border: none; font-size: 1.5rem;
-    cursor: pointer; color: var(--text-secondary);
-}
-.modal-title {
-    font-family: 'Aref Ruqaa', serif; font-size: 1.8rem;
-    color: var(--accent-red); margin-bottom: 10px; text-align: center;
-}
-.modal-subtitle {
-    font-family: 'Cairo', sans-serif; font-size: 0.95rem;
-    color: var(--text-secondary); text-align: center;
-    margin-bottom: 20px; padding-bottom: 15px;
-    border-bottom: 1px dashed var(--border-color);
-}
-.suggest-modal-content {
-    max-width: 550px; max-height: 90vh; overflow-y: auto;
-}
-.suggest-form { display: flex; flex-direction: column; gap: 12px; }
-.form-label {
-    font-family: 'Cairo', sans-serif; font-size: 0.85rem;
-    font-weight: 600; color: var(--text-secondary); margin-top: 5px;
-}
-.form-input {
-    padding: 10px 14px; border: 1px solid var(--border-color);
-    border-radius: 8px; font-family: 'Cairo', sans-serif;
-    font-size: 0.9rem; color: var(--text-primary); background: white;
-    transition: 0.2s;
-}
-.form-input:focus {
-    outline: none; border-color: var(--accent-gold);
-    box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.15);
-}
-.form-submit-btn {
-    padding: 12px; background: var(--accent-teal); color: white;
-    border: none; border-radius: 25px;
-    font-family: 'Cairo', sans-serif; font-size: 0.95rem;
-    font-weight: 700; cursor: pointer; transition: 0.2s; margin-top: 10px;
-}
-.form-submit-btn:hover { background: var(--accent-gold); }
-.form-submit-btn.secondary { background: var(--accent-red); }
-.form-submit-btn.secondary:hover { background: #a00000; }
-.suggest-divider {
-    text-align: center; color: var(--text-secondary);
-    font-family: 'Cairo', sans-serif; font-size: 0.85rem;
-    margin: 20px 0 15px; position: relative;
-}
-.suggest-divider::before,
-.suggest-divider::after {
-    content: ''; position: absolute; top: 50%;
-    width: 40%; height: 1px; background: var(--border-color);
-}
-.suggest-divider::before { right: 0; }
-.suggest-divider::after { left: 0; }
-.suggest-youtube { display: flex; flex-direction: column; gap: 12px; }
-
-        
     </style>
 </head>
 <body>
 
     <header class="header" id="siteHeader">
         <h1 class="header-title">مكتبة المتون</h1>
-        
         <div class="header-controls">
             <div class="search-box">
                 <input type="text" id="searchInput" placeholder="ابحث عن متن أو مؤلف...">
@@ -405,156 +427,190 @@
     <main class="gallery-container" id="galleryContainer"></main>
 
     <footer class="footer">
-    <div class="footer-content">
-        <p>© <span id="year"></span> مكتبة المتون. جميع الحقوق محفوظة.</p>
-        <button class="suggest-btn-footer" id="suggestBtn">
-            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-            </svg>
-            اقترح متنًا
-        </button>
+        <div class="footer-content">
+            <p>© <span id="year"></span> مكتبة المتون. جميع الحقوق محفوظة.</p>
+            <button class="suggest-btn-footer" id="suggestBtn" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                اقترح متنًا
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modal suggestion -->
+    <div class="modal-overlay" id="suggestModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeSuggestModal">&times;</button>
+            <h2 class="modal-title">اقترح متنًا جديدًا</h2>
+            <p class="modal-subtitle">ساعدنا في إثراء المكتبة</p>
+
+            <form id="suggestForm" class="suggest-form">
+                <label class="form-label">عنوان المتن *</label>
+                <input type="text" id="sugTitle" class="form-input" placeholder="مثال: متن الآجرومية" required>
+
+                <label class="form-label">المؤلف</label>
+                <input type="text" id="sugAuthor" class="form-input" placeholder="ابن آجروم">
+
+                <label class="form-label">النص (اختياري)</label>
+                <textarea id="sugText" class="form-input" rows="3" placeholder="يمكنك لصق النص هنا..."></textarea>
+
+                <label class="form-label">رابط الصوت (اختياري)</label>
+                <input type="url" id="sugAudio" class="form-input" placeholder="https://archive.org/...">
+
+                <button type="submit" class="form-submit-btn">إرسال الاقتراح</button>
+            </form>
+
+            <div class="suggest-divider">أو</div>
+
+            <div class="suggest-youtube">
+                <label class="form-label">اقترح عبر رابط يوتيوب</label>
+                <input type="url" id="sugYoutube" class="form-input" placeholder="https://youtube.com/watch?v=...">
+                <button type="button" id="sendYoutubeBtn" class="form-submit-btn secondary">إرسال رابط اليوتيوب</button>
+            </div>
+        </div>
     </div>
-</footer>
-    
+
     <script>
-    const libraryData = [
-        { id: "sullam", titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ", authorAr: "الشيخ حافظ الحكمي", descAr: "منظومة في أصول الدين والتوحيد.", type: "منظومة", link: "reader.html?book=sullam" },
-        { id: "taiyah", titleAr: "تَائِيَّةُ الإِلْبِيرِي", authorAr: "أبو إسحاق الإلبيري", descAr: "منظومة في السير إلى الله والدار الآخرة.", type: "قصيدة", link: "reader.html?book=taiyah" },
-        { id: "siyar", titleAr: "مَنْظُومَةٌ فِي السَّيْرِ إِلَى اللهِ", authorAr: "الإمام عبد الرحمن بن ناصر السعدي", descAr: "منظومة في الرقائق والزهد.", type: "منظومة", link: "reader.html?book=siyar" },
-        { id: "wahhabiyyah", titleAr: "تَخْمِيسُ قَصِيدَةِ إِنْ كَانَ تَابِعُ أَحْمَدَ", authorAr: "الشيخ ملاً عمران بن علي", descAr: "قصيدة في نصرة الدعوة السلفية.", type: "قصيدة", link: "reader.html?book=wahhabiyyah" },
-        { id: "adai-qabr", titleAr: "أَدَاعِي الْقَبْرِ", authorAr: "الشيخ علي بن يحيى الحدادي", descAr: "أبيات في الزهد والقبر.", type: "أبيات", link: "reader.html?book=adai-qabr" },
-        { id: "samitu", titleAr: "سَمِعْتُ الَّذِي مِنْ هَوْلِهِ أَتَأَلَّمُ", authorAr: "الحسين بن أحمد النجمي", descAr: "أبيات في الزهد والخوف من الله.", type: "أبيات", link: "reader.html?book=samitu" },
-        { id: "lamiyah-wardi", titleAr: "لَامِيَّةُ ابْنِ الوَرْدِي", authorAr: "عمر بن المظفّر ابن الوردي", descAr: "نصيحة جامعة في الحكم والمواعظ.", type: "لامية", link: "reader.html?book=lamiyah-wardi" },
-        { id: "nuniyah", titleAr: "النُّونِيَّة", authorAr: "أبو أنس سالم المصراتي", descAr: "قصيدة نونية في المواعظ.", type: "نونية", link: "reader.html?book=nuniyah" },
-        { id: "lamiyah-qayyim", titleAr: "لَامِيَةُ ابْنِ الْقَيِّمِ", authorAr: "الإمام ابن قيم الجوزية", descAr: "قصيدة لامية في ذم الصوفية.", type: "لامية", link: "reader.html?book=lamiyah-qayyim" },
-        { id: "bad-al-khabith", titleAr: "بَادَ الخَبِيث", authorAr: "أبي عبد الرحمن أحمد الحلبي", descAr: "أبيات في ذم الشر والفساد.", type: "أبيات", link: "reader.html?book=bad-al-khabith" },
-        { id: "haiyah", titleAr: "حائية ابن أبي داود في السنة", authorAr: "ابن أبي داود", descAr: "قصيدة في السنة والاعتقاد.", type: "حائية", link: "reader.html?book=haiyah" },
-        { id: "in-massana", titleAr: "إِن مسّنا الضّر أو ضاقت بنا الحيل", authorAr: "غير محدد", descAr: "قصيدة في التضرع إلى الله وكشف الكرب.", type: "قصيدة", link: "reader.html?book=in-massana" }
-    ];
+        const libraryData = [
+            { id: "sullam", titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ", authorAr: "الشيخ حافظ الحكمي", descAr: "منظومة في أصول الدين والتوحيد.", type: "منظومة", link: "reader.html?book=sullam" },
+            { id: "taiyah", titleAr: "تَائِيَّةُ الإِلْبِيرِي", authorAr: "أبو إسحاق الإلبيري", descAr: "منظومة في السير إلى الله والدار الآخرة.", type: "قصيدة", link: "reader.html?book=taiyah" },
+            { id: "siyar", titleAr: "مَنْظُومَةٌ فِي السَّيْرِ إِلَى اللهِ", authorAr: "الإمام عبد الرحمن بن ناصر السعدي", descAr: "منظومة في الرقائق والزهد.", type: "منظومة", link: "reader.html?book=siyar" },
+            { id: "wahhabiyyah", titleAr: "تَخْمِيسُ قَصِيدَةِ إِنْ كَانَ تَابِعُ أَحْمَدَ", authorAr: "الشيخ ملاً عمران بن علي", descAr: "قصيدة في نصرة الدعوة السلفية.", type: "قصيدة", link: "reader.html?book=wahhabiyyah" },
+            { id: "adai-qabr", titleAr: "أَدَاعِي الْقَبْرِ", authorAr: "الشيخ علي بن يحيى الحدادي", descAr: "أبيات في الزهد والقبر.", type: "أبيات", link: "reader.html?book=adai-qabr" },
+            { id: "samitu", titleAr: "سَمِعْتُ الَّذِي مِنْ هَوْلِهِ أَتَأَلَّمُ", authorAr: "الحسين بن أحمد النجمي", descAr: "أبيات في الزهد والخوف من الله.", type: "أبيات", link: "reader.html?book=samitu" },
+            { id: "lamiyah-wardi", titleAr: "لَامِيَّةُ ابْنِ الوَرْدِي", authorAr: "عمر بن المظفّر ابن الوردي", descAr: "نصيحة جامعة في الحكم والمواعظ.", type: "لامية", link: "reader.html?book=lamiyah-wardi" },
+            { id: "nuniyah", titleAr: "النُّونِيَّة", authorAr: "أبو أنس سالم المصراتي", descAr: "قصيدة نونية في المواعظ.", type: "نونية", link: "reader.html?book=nuniyah" },
+            { id: "lamiyah-qayyim", titleAr: "لَامِيَةُ ابْنِ الْقَيِّمِ", authorAr: "الإمام ابن قيم الجوزية", descAr: "قصيدة لامية في ذم الصوفية.", type: "لامية", link: "reader.html?book=lamiyah-qayyim" },
+            { id: "bad-al-khabith", titleAr: "بَادَ الخَبِيث", authorAr: "أبي عبد الرحمن أحمد الحلبي", descAr: "أبيات في ذم الشر والفساد.", type: "أبيات", link: "reader.html?book=bad-al-khabith" },
+            { id: "haiyah", titleAr: "حائية ابن أبي داود في السنة", authorAr: "ابن أبي داود", descAr: "قصيدة في السنة والاعتقاد.", type: "حائية", link: "reader.html?book=haiyah" },
+            { id: "in-massana", titleAr: "إِن مسّنا الضّر أو ضاقت بنا الحيل", authorAr: "غير محدد", descAr: "قصيدة في التضرع إلى الله وكشف الكرب.", type: "قصيدة", link: "reader.html?book=in-massana" }
+        ];
 
-    const searchInput = document.getElementById('searchInput');
-    const galleryContainer = document.getElementById('galleryContainer');
+        const searchInput = document.getElementById('searchInput');
+        const galleryContainer = document.getElementById('galleryContainer');
 
-    function renderGallery(filter = '') {
-        galleryContainer.innerHTML = '';
+        function renderGallery(filter = '') {
+            galleryContainer.innerHTML = '';
 
-        const filteredBooks = libraryData.filter(book => {
-            if (!filter) return true;
-            const term = filter.toLowerCase();
-            return book.titleAr.toLowerCase().includes(term) || book.authorAr.toLowerCase().includes(term);
-        });
+            const filteredBooks = libraryData.filter(book => {
+                if (!filter) return true;
+                const term = filter.toLowerCase();
+                return book.titleAr.toLowerCase().includes(term) || book.authorAr.toLowerCase().includes(term);
+            });
 
-        if (filteredBooks.length === 0) {
-            galleryContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; font-family: 'Cairo'; color: var(--text-secondary); font-size: 1.2rem;">لا توجد نتائج مطابقة لبحثك.</div>`;
-            return;
+            if (filteredBooks.length === 0) {
+                galleryContainer.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 50px; font-family: 'Cairo'; color: var(--text-secondary); font-size: 1.2rem;">لا توجد نتائج مطابقة لبحثك.</div>`;
+                return;
+            }
+
+            filteredBooks.forEach(book => {
+                const card = document.createElement('a');
+                card.href = book.link;
+                card.className = 'book-card';
+                card.innerHTML = `
+                    <div class="book-cover">
+                        <div class="cover-content">
+                            <div class="cover-ornament">❖ ❖ ❖</div>
+                            <div class="cover-title">${book.titleAr}</div>
+                            <div class="cover-divider">
+                                <span class="cover-divider-icon">۞</span>
+                            </div>
+                            <div class="cover-author">${book.authorAr}</div>
+                        </div>
+                        <div class="cover-type">${book.type}</div>
+                    </div>
+                    <div class="book-info">
+                        <span class="book-action-btn">
+                            اقرأ الآن
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                        </span>
+                    </div>
+                `;
+                galleryContainer.appendChild(card);
+            });
         }
 
-        filteredBooks.forEach(book => {
-            const card = document.createElement('a');
-            card.href = book.link;
-            card.className = 'book-card';
-            card.innerHTML = `
-    <div class="book-cover">
-        <div class="cover-content">
-            <div class="cover-ornament">❖ ❖ ❖</div>
-            <div class="cover-title">${book.titleAr}</div>
-            <div class="cover-divider">
-                <span class="cover-divider-icon">۞</span>
-            </div>
-            <div class="cover-author">${book.authorAr}</div>
-        </div>
-        <div class="cover-type">${book.type}</div>
-    </div>
-    <div class="book-info">
-        <span class="book-action-btn">
-            اقرأ الآن
-            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </span>
-    </div>
-`;
-            galleryContainer.appendChild(card);
+        searchInput.addEventListener('input', (e) => {
+            renderGallery(e.target.value.trim());
         });
-    }
 
-    searchInput.addEventListener('input', (e) => {
-        renderGallery(e.target.value.trim());
-    });
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderGallery();
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-    renderGallery();
-        
-        // --- MODAL SUGGESTION ---
-const suggestBtn = document.getElementById('suggestBtn');
-const suggestModal = document.getElementById('suggestModal');
-const closeSuggestModal = document.getElementById('closeSuggestModal');
-const MY_EMAIL = "naimbensaidane@gmail.com";
+        // ===== MODAL SUGGESTION =====
+        const suggestBtn = document.getElementById('suggestBtn');
+        const suggestModal = document.getElementById('suggestModal');
+        const closeSuggestModal = document.getElementById('closeSuggestModal');
 
-suggestBtn.addEventListener('click', () => suggestModal.classList.add('show'));
-closeSuggestModal.addEventListener('click', () => suggestModal.classList.remove('show'));
-suggestModal.addEventListener('click', (e) => {
-    if (e.target === suggestModal) suggestModal.classList.remove('show');
-});
+        // ⚠️ REMPLACE PAR TON VRAI EMAIL ICI :
+        const MY_EMAIL = "naimbensaidane@gmail.com";
 
-document.getElementById('suggestForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const title = document.getElementById('sugTitle').value.trim();
-    const author = document.getElementById('sugAuthor').value.trim();
-    const text = document.getElementById('sugText').value.trim();
-    const audio = document.getElementById('sugAudio').value.trim();
-    if (!title) { alert("الرجاء إدخال عنوان المتن"); return; }
-    const subject = encodeURIComponent("اقتراح متن جديد: " + title);
-    const body = encodeURIComponent(
-        "عنوان المتن: " + title + "\nالمؤلف: " + (author || "غير محدد") +
-        "\nرابط الصوت: " + (audio || "غير مرفق") + "\n\nالنص:\n" + (text || "غير مرفق")
-    );
-    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
-    suggestModal.classList.remove('show');
-});
+        suggestBtn.addEventListener('click', () => {
+            suggestModal.classList.add('show');
+        });
 
-document.getElementById('sendYoutubeBtn').addEventListener('click', () => {
-    const yt = document.getElementById('sugYoutube').value.trim();
-    if (!yt) { alert("الرجاء إدخال رابط الفيديو"); return; }
-    const subject = encodeURIComponent("اقتراح متن عبر يوتيوب");
-    const body = encodeURIComponent("أقترح إضافة متن جديد عبر هذا الفيديو:\n" + yt);
-    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
-    suggestModal.classList.remove('show');
-});
-        
+        closeSuggestModal.addEventListener('click', () => {
+            suggestModal.classList.remove('show');
+        });
+
+        suggestModal.addEventListener('click', (e) => {
+            if (e.target === suggestModal) suggestModal.classList.remove('show');
+        });
+
+        document.getElementById('suggestForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            if (MY_EMAIL === "naimbensaidane@gmail.com") {
+                alert("⚠️ L'administrateur doit configurer son email dans le code (variable MY_EMAIL).");
+                return;
+            }
+
+            const title = document.getElementById('sugTitle').value.trim();
+            const author = document.getElementById('sugAuthor').value.trim();
+            const text = document.getElementById('sugText').value.trim();
+            const audio = document.getElementById('sugAudio').value.trim();
+
+            if (!title) {
+                alert("الرجاء إدخال عنوان المتن على الأقل");
+                return;
+            }
+
+            const subject = encodeURIComponent("اقتراح متن جديد: " + title);
+            const body = encodeURIComponent(
+                "عنوان المتن: " + title + "\n" +
+                "المؤلف: " + (author || "غير محدد") + "\n" +
+                "رابط الصوت: " + (audio || "غير مرفق") + "\n\n" +
+                "النص:\n" + (text || "غير مرفق")
+            );
+
+            window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+            suggestModal.classList.remove('show');
+        });
+
+        document.getElementById('sendYoutubeBtn').addEventListener('click', () => {
+            if (MY_EMAIL === "naimbensaidane@gmail.com") {
+                alert("⚠️ L'administrateur doit configurer son email dans le code (variable MY_EMAIL).");
+                return;
+            }
+
+            const yt = document.getElementById('sugYoutube').value.trim();
+            if (!yt) {
+                alert("الرجاء إدخال رابط الفيديو");
+                return;
+            }
+
+            const subject = encodeURIComponent("اقتراح متن عبر يوتيوب");
+            const body = encodeURIComponent(
+                "السلام عليكم،\n\n" +
+                "أقترح إضافة متن جديد عبر هذا الفيديو:\n" +
+                yt + "\n\nشكرًا لكم."
+            );
+
+            window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+            suggestModal.classList.remove('show');
+        });
     </script>
-    
-    <!-- Modal suggestion de mutun -->
-<div class="modal-overlay" id="suggestModal">
-    <div class="modal-content suggest-modal-content">
-        <button class="modal-close" id="closeSuggestModal">&times;</button>
-        <h2 class="modal-title">اقترح متنًا جديدًا</h2>
-        <p class="modal-subtitle">ساعدنا في إثراء المكتبة</p>
-
-        <form id="suggestForm" class="suggest-form">
-            <label class="form-label">عنوان المتن *</label>
-            <input type="text" id="sugTitle" class="form-input" placeholder="مثال: متن الآجرومية" required>
-
-            <label class="form-label">المؤلف</label>
-            <input type="text" id="sugAuthor" class="form-input" placeholder="ابن آجروم">
-
-            <label class="form-label">النص (اختياري)</label>
-            <textarea id="sugText" class="form-input" rows="3" placeholder="يمكنك لصق النص هنا..."></textarea>
-
-            <label class="form-label">رابط الصوت (اختياري)</label>
-            <input type="url" id="sugAudio" class="form-input" placeholder="https://archive.org/...">
-
-            <button type="submit" class="form-submit-btn">إرسال الاقتراح</button>
-        </form>
-
-        <div class="suggest-divider">أو</div>
-
-        <div class="suggest-youtube">
-            <label class="form-label">اقترح عبر رابط يوتيوب</label>
-            <input type="url" id="sugYoutube" class="form-input" placeholder="https://youtube.com/watch?v=...">
-            <button type="button" id="sendYoutubeBtn" class="form-submit-btn secondary">إرسال رابط اليوتيوب</button>
-        </div>
-    </div>
-</div>
-    
 </body>
 </html>
