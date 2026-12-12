@@ -491,13 +491,22 @@
         const searchInput = document.getElementById('searchInput');
         const galleryContainer = document.getElementById('galleryContainer');
 
+        function normalizeSearch(value) {
+            return String(value || '')
+                .toLowerCase()
+                .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+                .replace(/[أإآ]/g, 'ا')
+                .replace(/ى/g, 'ي');
+        }
+
         function renderGallery(filter = '') {
             galleryContainer.innerHTML = '';
 
+            const term = normalizeSearch(filter.trim());
             const filteredBooks = libraryData.filter(book => {
-                if (!filter) return true;
-                const term = filter.toLowerCase();
-                return book.titleAr.toLowerCase().includes(term) || book.authorAr.toLowerCase().includes(term);
+                if (!term) return true;
+                return normalizeSearch(book.titleAr).includes(term) ||
+                    normalizeSearch(book.authorAr).includes(term);
             });
 
             if (filteredBooks.length === 0) {
@@ -544,8 +553,16 @@
         const suggestModal = document.getElementById('suggestModal');
         const closeSuggestModal = document.getElementById('closeSuggestModal');
 
-        // ⚠️ REMPLACE PAR TON VRAI EMAIL ICI :
-        const MY_EMAIL = "naimbensaidane@gmail.com";
+        // Configure this address before deployment. Do not publish a private address in a public repository.
+        const MY_EMAIL = "contact@example.com";
+
+        function openSuggestionEmail(subject, body) {
+            if (!MY_EMAIL || MY_EMAIL === 'contact@example.com') {
+                alert("يرجى ضبط عنوان البريد الإلكتروني للمكتبة أولاً.");
+                return;
+            }
+            window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
 
         suggestBtn.addEventListener('click', () => {
             suggestModal.classList.add('show');
@@ -558,14 +575,12 @@
         suggestModal.addEventListener('click', (e) => {
             if (e.target === suggestModal) suggestModal.classList.remove('show');
         });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') suggestModal.classList.remove('show');
+        });
 
         document.getElementById('suggestForm').addEventListener('submit', (e) => {
             e.preventDefault();
-
-            if (MY_EMAIL === "naimbensaidane@gmail.com") {
-                alert("⚠️ L'administrateur doit configurer son email dans le code (variable MY_EMAIL).");
-                return;
-            }
 
             const title = document.getElementById('sugTitle').value.trim();
             const author = document.getElementById('sugAuthor').value.trim();
@@ -577,38 +592,40 @@
                 return;
             }
 
-            const subject = encodeURIComponent("اقتراح متن جديد: " + title);
-            const body = encodeURIComponent(
+            const body =
                 "عنوان المتن: " + title + "\n" +
                 "المؤلف: " + (author || "غير محدد") + "\n" +
                 "رابط الصوت: " + (audio || "غير مرفق") + "\n\n" +
-                "النص:\n" + (text || "غير مرفق")
-            );
+                "النص:\n" + (text || "غير مرفق");
 
-            window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+            openSuggestionEmail("اقتراح متن جديد: " + title, body);
             suggestModal.classList.remove('show');
         });
 
         document.getElementById('sendYoutubeBtn').addEventListener('click', () => {
-            if (MY_EMAIL === "naimbensaidane@gmail.com") {
-                alert("⚠️ L'administrateur doit configurer son email dans le code (variable MY_EMAIL).");
-                return;
-            }
-
             const yt = document.getElementById('sugYoutube').value.trim();
             if (!yt) {
                 alert("الرجاء إدخال رابط الفيديو");
                 return;
             }
+            let youtubeUrl;
+            try {
+                youtubeUrl = new URL(yt);
+            } catch {
+                alert("الرجاء إدخال رابط صحيح");
+                return;
+            }
+            if (!['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be', 'www.youtu.be'].includes(youtubeUrl.hostname)) {
+                alert("الرجاء إدخال رابط يوتيوب صحيح");
+                return;
+            }
 
-            const subject = encodeURIComponent("اقتراح متن عبر يوتيوب");
-            const body = encodeURIComponent(
+            const body =
                 "السلام عليكم،\n\n" +
                 "أقترح إضافة متن جديد عبر هذا الفيديو:\n" +
-                yt + "\n\nشكرًا لكم."
-            );
+                yt + "\n\nشكرًا لكم.";
 
-            window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+            openSuggestionEmail("اقتراح متن عبر يوتيوب", body);
             suggestModal.classList.remove('show');
         });
     </script>
