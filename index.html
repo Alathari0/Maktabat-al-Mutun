@@ -194,15 +194,15 @@
         }
 
         .cover-title {
-            font-family: 'Aref Ruqaa', serif;
-            font-size: 1.4rem;
-            color: var(--accent-gold);
-            line-height: 1.5;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
-            margin-bottom: 15px;
-            padding: 0 5px;
-            word-break: break-word;
-        }
+    font-family: 'Aref Ruqaa', serif;
+    font-size: 1.9rem;
+    color: var(--accent-gold);
+    line-height: 1.5;
+    text-shadow: 2px 2px 3px rgba(0,0,0,0.5);
+    margin-bottom: 15px;
+    padding: 0 5px;
+    word-break: break-word;
+}
 
         .cover-divider {
             display: flex;
@@ -229,12 +229,12 @@
         }
 
         .cover-author {
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.85rem;
-            color: rgba(255, 255, 255, 0.9);
-            line-height: 1.4;
-            margin-top: 10px;
-        }
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05rem;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.4;
+    margin-top: 10px;
+}
 
         .cover-type {
             position: absolute;
@@ -250,57 +250,27 @@
             z-index: 2;
         }
 
-        /* ===== INFOS DU LIVRE ===== */
-        .book-info {
-            padding: 20px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-        .book-author {
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.85rem;
-            color: var(--accent-gold);
-            margin-bottom: 5px;
-            font-weight: 700;
-        }
-        .book-title {
-            font-family: 'Aref Ruqaa', serif;
-            font-size: 1.3rem;
-            color: var(--accent-red);
-            margin-bottom: 10px;
-            line-height: 1.4;
-        }
-        .book-desc {
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin-bottom: 20px;
-            flex: 1;
-        }
-        .book-action {
-            display: flex; justify-content: space-between; align-items: center;
-            border-top: 1px dashed var(--border-color); padding-top: 15px;
-        }
-        .book-type-badge {
-            font-family: 'Cairo', sans-serif; font-size: 0.8rem; 
-            background: var(--bg-primary); color: var(--accent-teal);
-            padding: 4px 12px; border-radius: 12px;
-            border: 1px solid var(--border-color);
-        }
-        .book-action-btn {
-            background: var(--accent-teal);
-            color: white;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: flex; align-items: center; gap: 5px;
-            transition: 0.2s;
-        }
-        .book-card:hover .book-action-btn { background: var(--accent-gold); }
+/* ===== INFOS DU LIVRE (bouton uniquement) ===== */
+.book-info {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.book-action-btn {
+    background: var(--accent-teal);
+    color: white;
+    padding: 10px 25px;
+    border-radius: 22px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+    transition: 0.2s;
+    width: 100%;
+    justify-content: center;
+}
+.book-card:hover .book-action-btn { background: var(--accent-gold); }
 
         /* ===== FOOTER ===== */
         .footer {
@@ -380,30 +350,24 @@
             card.href = book.link;
             card.className = 'book-card';
             card.innerHTML = `
-                <div class="book-cover">
-                    <div class="cover-content">
-                        <div class="cover-ornament">❖ ❖ ❖</div>
-                        <div class="cover-title">${book.titleAr}</div>
-                        <div class="cover-divider">
-                            <span class="cover-divider-icon">۞</span>
-                        </div>
-                        <div class="cover-author">${book.authorAr}</div>
-                    </div>
-                    <div class="cover-type">${book.type}</div>
-                </div>
-                <div class="book-info">
-                    <div class="book-author">المؤلف : ${book.authorAr}</div>
-                    <h2 class="book-title">${book.titleAr}</h2>
-                    <p class="book-desc">${book.descAr}</p>
-                    <div class="book-action">
-                        <span class="book-type-badge">${book.type}</span>
-                        <span class="book-action-btn">
-                            اقرأ الآن
-                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </span>
-                    </div>
-                </div>
-            `;
+    <div class="book-cover">
+        <div class="cover-content">
+            <div class="cover-ornament">❖ ❖ ❖</div>
+            <div class="cover-title">${book.titleAr}</div>
+            <div class="cover-divider">
+                <span class="cover-divider-icon">۞</span>
+            </div>
+            <div class="cover-author">${book.authorAr}</div>
+        </div>
+        <div class="cover-type">${book.type}</div>
+    </div>
+    <div class="book-info">
+        <span class="book-action-btn">
+            اقرأ الآن
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+    </div>
+`;
             galleryContainer.appendChild(card);
         });
     }
