@@ -293,6 +293,101 @@
                 max-width: 200px;
             }
         }
+
+        /* ===== FOOTER ===== */
+.footer {
+    text-align: center; padding: 30px 20px; margin-top: 50px;
+    border-top: 1px solid var(--border-color);
+    font-family: 'Cairo', sans-serif; color: var(--text-secondary); font-size: 0.9rem;
+}
+.footer-content {
+    display: flex; align-items: center; justify-content: center;
+    gap: 20px; flex-wrap: wrap;
+}
+.suggest-btn-footer {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 16px; background: transparent;
+    border: 1px dashed var(--accent-gold);
+    color: var(--accent-gold); border-radius: 20px;
+    font-family: 'Cairo', sans-serif; font-size: 0.85rem;
+    font-weight: 600; cursor: pointer; transition: 0.2s;
+}
+.suggest-btn-footer:hover {
+    background: var(--accent-gold); color: white; border-style: solid;
+}
+
+/* ===== MODAL SUGGESTION ===== */
+.modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center; z-index: 2000;
+    backdrop-filter: blur(3px);
+}
+.modal-overlay.show { display: flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-content {
+    background: var(--bg-card); width: 90%; max-width: 500px;
+    border-radius: 15px; padding: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    border: 2px solid var(--accent-gold); position: relative;
+    animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.modal-close {
+    position: absolute; top: 15px; left: 15px;
+    background: none; border: none; font-size: 1.5rem;
+    cursor: pointer; color: var(--text-secondary);
+}
+.modal-title {
+    font-family: 'Aref Ruqaa', serif; font-size: 1.8rem;
+    color: var(--accent-red); margin-bottom: 10px; text-align: center;
+}
+.modal-subtitle {
+    font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+    color: var(--text-secondary); text-align: center;
+    margin-bottom: 20px; padding-bottom: 15px;
+    border-bottom: 1px dashed var(--border-color);
+}
+.suggest-modal-content {
+    max-width: 550px; max-height: 90vh; overflow-y: auto;
+}
+.suggest-form { display: flex; flex-direction: column; gap: 12px; }
+.form-label {
+    font-family: 'Cairo', sans-serif; font-size: 0.85rem;
+    font-weight: 600; color: var(--text-secondary); margin-top: 5px;
+}
+.form-input {
+    padding: 10px 14px; border: 1px solid var(--border-color);
+    border-radius: 8px; font-family: 'Cairo', sans-serif;
+    font-size: 0.9rem; color: var(--text-primary); background: white;
+    transition: 0.2s;
+}
+.form-input:focus {
+    outline: none; border-color: var(--accent-gold);
+    box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.15);
+}
+.form-submit-btn {
+    padding: 12px; background: var(--accent-teal); color: white;
+    border: none; border-radius: 25px;
+    font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+    font-weight: 700; cursor: pointer; transition: 0.2s; margin-top: 10px;
+}
+.form-submit-btn:hover { background: var(--accent-gold); }
+.form-submit-btn.secondary { background: var(--accent-red); }
+.form-submit-btn.secondary:hover { background: #a00000; }
+.suggest-divider {
+    text-align: center; color: var(--text-secondary);
+    font-family: 'Cairo', sans-serif; font-size: 0.85rem;
+    margin: 20px 0 15px; position: relative;
+}
+.suggest-divider::before,
+.suggest-divider::after {
+    content: ''; position: absolute; top: 50%;
+    width: 40%; height: 1px; background: var(--border-color);
+}
+.suggest-divider::before { right: 0; }
+.suggest-divider::after { left: 0; }
+.suggest-youtube { display: flex; flex-direction: column; gap: 12px; }
+
+        
     </style>
 </head>
 <body>
@@ -310,9 +405,18 @@
     <main class="gallery-container" id="galleryContainer"></main>
 
     <footer class="footer">
+    <div class="footer-content">
         <p>© <span id="year"></span> مكتبة المتون. جميع الحقوق محفوظة.</p>
-    </footer>
-
+        <button class="suggest-btn-footer" id="suggestBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            اقترح متنًا
+        </button>
+    </div>
+</footer>
+    
     <script>
     const libraryData = [
         { id: "sullam", titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ", authorAr: "الشيخ حافظ الحكمي", descAr: "منظومة في أصول الدين والتوحيد.", type: "منظومة", link: "reader.html?book=sullam" },
@@ -379,6 +483,78 @@
 
     document.getElementById('year').textContent = new Date().getFullYear();
     renderGallery();
+        
+        // --- MODAL SUGGESTION ---
+const suggestBtn = document.getElementById('suggestBtn');
+const suggestModal = document.getElementById('suggestModal');
+const closeSuggestModal = document.getElementById('closeSuggestModal');
+const MY_EMAIL = "naimbensaidane@gmail.com";
+
+suggestBtn.addEventListener('click', () => suggestModal.classList.add('show'));
+closeSuggestModal.addEventListener('click', () => suggestModal.classList.remove('show'));
+suggestModal.addEventListener('click', (e) => {
+    if (e.target === suggestModal) suggestModal.classList.remove('show');
+});
+
+document.getElementById('suggestForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('sugTitle').value.trim();
+    const author = document.getElementById('sugAuthor').value.trim();
+    const text = document.getElementById('sugText').value.trim();
+    const audio = document.getElementById('sugAudio').value.trim();
+    if (!title) { alert("الرجاء إدخال عنوان المتن"); return; }
+    const subject = encodeURIComponent("اقتراح متن جديد: " + title);
+    const body = encodeURIComponent(
+        "عنوان المتن: " + title + "\nالمؤلف: " + (author || "غير محدد") +
+        "\nرابط الصوت: " + (audio || "غير مرفق") + "\n\nالنص:\n" + (text || "غير مرفق")
+    );
+    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+    suggestModal.classList.remove('show');
+});
+
+document.getElementById('sendYoutubeBtn').addEventListener('click', () => {
+    const yt = document.getElementById('sugYoutube').value.trim();
+    if (!yt) { alert("الرجاء إدخال رابط الفيديو"); return; }
+    const subject = encodeURIComponent("اقتراح متن عبر يوتيوب");
+    const body = encodeURIComponent("أقترح إضافة متن جديد عبر هذا الفيديو:\n" + yt);
+    window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+    suggestModal.classList.remove('show');
+});
+        
     </script>
+    
+    <!-- Modal suggestion de mutun -->
+<div class="modal-overlay" id="suggestModal">
+    <div class="modal-content suggest-modal-content">
+        <button class="modal-close" id="closeSuggestModal">&times;</button>
+        <h2 class="modal-title">اقترح متنًا جديدًا</h2>
+        <p class="modal-subtitle">ساعدنا في إثراء المكتبة</p>
+
+        <form id="suggestForm" class="suggest-form">
+            <label class="form-label">عنوان المتن *</label>
+            <input type="text" id="sugTitle" class="form-input" placeholder="مثال: متن الآجرومية" required>
+
+            <label class="form-label">المؤلف</label>
+            <input type="text" id="sugAuthor" class="form-input" placeholder="ابن آجروم">
+
+            <label class="form-label">النص (اختياري)</label>
+            <textarea id="sugText" class="form-input" rows="3" placeholder="يمكنك لصق النص هنا..."></textarea>
+
+            <label class="form-label">رابط الصوت (اختياري)</label>
+            <input type="url" id="sugAudio" class="form-input" placeholder="https://archive.org/...">
+
+            <button type="submit" class="form-submit-btn">إرسال الاقتراح</button>
+        </form>
+
+        <div class="suggest-divider">أو</div>
+
+        <div class="suggest-youtube">
+            <label class="form-label">اقترح عبر رابط يوتيوب</label>
+            <input type="url" id="sugYoutube" class="form-input" placeholder="https://youtube.com/watch?v=...">
+            <button type="button" id="sendYoutubeBtn" class="form-submit-btn secondary">إرسال رابط اليوتيوب</button>
+        </div>
+    </div>
+</div>
+    
 </body>
 </html>
