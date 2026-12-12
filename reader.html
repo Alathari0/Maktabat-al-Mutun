@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lecture | مكتبة المتون</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&family=Cairo:wght@300;400;600;700&family=Aref+Ruqaa:wght@400;700&display=swap');
 
         :root {
             --bg-primary: #f4efe8;
@@ -19,7 +19,6 @@
             --shadow: rgba(44, 24, 16, 0.08);
             --font-size: 26px;
             --line-height: 2.6;
-            
             --sidebar-width: 320px;
             --bottom-bar-height: 80px;
         }
@@ -36,12 +35,11 @@
             height: 100vh;
         }
 
-        /* ===== OVERLAY BISMILLAH ===== */
+        /* OVERLAY BISMILLAH */
         .bismillah-overlay {
             position: fixed; inset: 0; background: var(--bg-primary);
             display: flex; flex-direction: column; align-items: center; justify-content: center;
-            z-index: 9999; cursor: pointer; transition: opacity 0.8s ease;
-            user-select: none;
+            z-index: 9999; cursor: pointer; transition: opacity 0.8s ease; user-select: none;
         }
         .bismillah-overlay::before {
             content: ''; position: absolute; width: 600px; height: 600px;
@@ -54,18 +52,22 @@
             opacity: 0.2; animation: rotate 30s linear infinite reverse;
         }
         @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-        
-        .bismillah-text { font-family: 'Scheherazade New', serif; font-size: 3.5rem; color: var(--accent-teal); z-index: 1; text-align: center; }
-        .bismillah-subtitle { font-family: 'Aref Ruqaa', serif; font-size: 2.5rem; color: var(--accent-red); margin-top: 20px; z-index: 1; text-align: center; }
-        
+        .bismillah-text {
+            font-family: 'Scheherazade New', serif; font-size: 3.5rem;
+            color: var(--accent-teal); z-index: 1; text-align: center;
+        }
+        .bismillah-subtitle {
+            font-family: 'Aref Ruqaa', serif; font-size: 2.5rem;
+            color: var(--accent-red); margin-top: 20px; z-index: 1; text-align: center;
+        }
         .bismillah-overlay.hidden { opacity: 0; pointer-events: none; }
 
-        /* ===== LAYOUT ===== */
+        /* LAYOUT */
         .app-container { display: none; height: 100vh; width: 100vw; position: relative; }
         .app-container.active { display: block; animation: fadeIn 1s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* ===== BOUTON MENU FLOTTANT (FERMETURE) ===== */
+        /* BOUTON MENU FLOTTANT */
         .sidebar-toggle {
             position: fixed; top: 15px; right: 20px;
             width: 40px; height: 40px; background: var(--bg-card);
@@ -78,7 +80,7 @@
         .sidebar-toggle svg { transition: transform 0.3s; }
         .sidebar-toggle.open svg { transform: rotate(180deg); }
 
-        /* ===== MENU LATÉRAL (SIDEBAR) ===== */
+        /* SIDEBAR */
         .sidebar {
             position: fixed; top: 0; right: 0; bottom: 0; width: var(--sidebar-width);
             background: var(--bg-card); border-left: 1px solid var(--border-color);
@@ -87,57 +89,55 @@
             transition: transform 0.3s ease;
         }
         .sidebar.closed { transform: translateX(100%); }
-        
         .sidebar-header { padding: 15px; border-bottom: 1px solid var(--border-color); }
-        
-        /* Bouton Retour à la bibliothèque */
+
+        .sidebar-top-row {
+            display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+        }
         .menu-btn-top {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px;
-    margin-bottom: 15px;
-    background: var(--accent-teal);
-    border: 1px solid var(--accent-teal);
-    border-radius: 50%;
-    cursor: pointer; color: white;
-    transition: 0.2s ease; text-decoration: none;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-.menu-btn-top:hover { 
-    background: var(--accent-gold); 
-    border-color: var(--accent-gold);
-    transform: scale(1.05);
-}
-
-        /* Menu déroulant pour les autres Mutun (si le livre a des chapitres) */
-        .other-books-select {
-            width: 100%; padding: 10px; margin-bottom: 15px;
-            border: 1px solid var(--border-color); border-radius: 8px;
-            font-family: 'Cairo', sans-serif; font-size: 0.9rem;
-            background: white; color: var(--text-primary); cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            width: 42px; height: 42px; flex-shrink: 0;
+            background: var(--accent-teal); border: 1px solid var(--accent-teal);
+            border-radius: 50%; cursor: pointer; color: white;
+            transition: 0.2s ease; text-decoration: none;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
-
+        .menu-btn-top:hover {
+            background: var(--accent-gold); border-color: var(--accent-gold);
+            transform: scale(1.05);
+        }
         .sidebar-book-title {
-            font-family: 'Aref Ruqaa', serif;
-            font-size: 1.5rem;
-            color: var(--accent-red);
-            text-align: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px dashed var(--border-color);
+            font-family: 'Aref Ruqaa', serif; font-size: 1.5rem;
+            color: var(--accent-red); text-align: right;
+            margin: 0; padding: 0; border: none; flex: 1;
         }
 
-        .search-box input {
+        .search-row { display: flex; gap: 10px; align-items: center; }
+        .search-row .search-box { flex: 1; position: relative; }
+        .search-row .search-box input {
             width: 100%; padding: 10px 15px; border: 1px solid var(--border-color);
             border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 0.9rem;
             background: white; transition: 0.3s;
         }
-        .search-box input:focus { outline: none; border-color: var(--accent-teal); }
-        
+        .search-row .search-box input:focus { outline: none; border-color: var(--accent-teal); }
+
+        .chapters-toggle-btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 42px; height: 42px; flex-shrink: 0;
+            background: var(--accent-teal); color: white;
+            border: 1px solid var(--accent-teal); border-radius: 8px;
+            cursor: pointer; transition: 0.2s;
+        }
+        .chapters-toggle-btn:hover {
+            background: var(--accent-gold); border-color: var(--accent-gold);
+        }
+
         .chapters-list { flex: 1; overflow-y: auto; padding: 10px; }
         .chapter-item {
             padding: 10px 15px; margin: 5px 0; border-radius: 8px; cursor: pointer;
-            display: flex; align-items: center; gap: 10px; font-family: 'Cairo', sans-serif;
-            transition: 0.2s; border: 1px solid transparent;
+            display: flex; align-items: center; gap: 10px;
+            font-family: 'Cairo', sans-serif; transition: 0.2s;
+            border: 1px solid transparent;
         }
         .chapter-item:hover { background: var(--bg-primary); }
         .chapter-item.active { background: var(--accent-teal); color: white; border-color: var(--accent-teal); }
@@ -149,41 +149,61 @@
         .chapter-item.active .num { background: var(--accent-gold); color: white; }
         .chapter-item .name { font-size: 0.95rem; font-weight: 600; }
 
-        /* ===== PANNEAU DE DÉFINITION (SIDEBAR) ===== */
         .sidebar-definition {
             display: none; padding: 15px; background: white;
             border-top: 1px solid var(--border-color);
             box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
         }
         .sidebar-definition.show { display: block; animation: slideUp 0.2s ease; }
-        
-        /* ===== BAS DE LA SIDEBAR ===== */
+
         .sidebar-bottom {
-            padding: 10px;
-            border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+            padding: 10px; border-top: 1px solid var(--border-color);
+            display: flex; flex-direction: row; gap: 10px;
         }
-        .context-btn-sidebar {
-            display: flex; align-items: center; justify-content: center; gap: 8px;
-            width: 100%; padding: 10px; border: 1px solid var(--accent-red);
-            color: var(--accent-red); background: white; border-radius: 8px;
-            font-family: 'Cairo', sans-serif; font-weight: bold; cursor: pointer;
-            transition: 0.2s;
-        }
-        .context-btn-sidebar:hover { background: var(--accent-red); color: white; }
-        
-        .sidebar-footer { display: flex; justify-content: center; gap: 10px; }
+        .context-btn-sidebar,
         .settings-btn {
-            flex: 1; display: flex; align-items: center; justify-content: center;
-            background: white; border: 1px solid var(--border-color);
-            padding: 10px; border-radius: 8px; cursor: pointer;
-            color: var(--text-primary); transition: 0.2s;
+            flex: 1; height: 42px;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+            background: white; border-radius: 8px; cursor: pointer;
+            font-family: 'Cairo', sans-serif; font-weight: bold;
+            font-size: 0.85rem; transition: 0.2s;
         }
+        .context-btn-sidebar { border: 1px solid var(--accent-red); color: var(--accent-red); }
+        .context-btn-sidebar:hover { background: var(--accent-red); color: white; }
+        .settings-btn { border: 1px solid var(--border-color); color: var(--text-primary); }
         .settings-btn:hover { border-color: var(--accent-gold); background: var(--bg-primary); }
 
-        /* ===== TEXTE AU MILIEU ===== */
+        /* PANNEAU DES CHAPITRES (OVERLAY) */
+        .chapters-panel {
+            position: absolute; inset: 0;
+            background: var(--bg-card); z-index: 20;
+            display: none; flex-direction: column; border-radius: inherit;
+        }
+        .chapters-panel.open { display: flex; animation: slideInPanel 0.3s ease; }
+        @keyframes slideInPanel {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .chapters-panel-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 15px; border-bottom: 1px solid var(--border-color);
+            background: linear-gradient(135deg, var(--accent-teal), #1a3a4a);
+            border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+        }
+        .chapters-panel-title {
+            font-family: 'Aref Ruqaa', serif; font-size: 1.2rem;
+            color: white; margin: 0;
+        }
+        .chapters-panel-close {
+            background: rgba(255,255,255,0.15); border: none; color: white;
+            width: 32px; height: 32px; border-radius: 50%;
+            font-size: 1.2rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: 0.2s;
+        }
+        .chapters-panel-close:hover { background: rgba(255,255,255,0.3); }
+        .chapters-panel-list { flex: 1; overflow-y: auto; padding: 10px; }
+
+        /* MAIN CONTENT */
         .main-content {
             position: absolute; top: 0; bottom: var(--bottom-bar-height);
             right: var(--sidebar-width); left: 0;
@@ -193,7 +213,7 @@
         }
         .main-content.full-width { right: 0; }
         .main-content.bar-hidden { bottom: 0; }
-        
+
         .text-container {
             width: 100%; max-width: 800px;
             background: var(--bg-card); border-radius: 15px;
@@ -201,12 +221,22 @@
             outline: 2px solid var(--accent-gold); outline-offset: -10px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05); align-self: flex-start;
         }
-        .text-header { text-align: center; margin-bottom: 30px; border-bottom: 1px dashed var(--border-color); padding-bottom: 20px; }
-        .text-title { font-family: 'Aref Ruqaa', serif; font-size: 2rem; color: var(--accent-red); margin-bottom: 10px; }
-        .text-subtitle { font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; }
-        
-        .matn-text { font-family: 'Scheherazade New', serif; font-size: var(--font-size); line-height: var(--line-height); text-align: center; }
-        
+        .text-header {
+            text-align: center; margin-bottom: 30px;
+            border-bottom: 1px dashed var(--border-color); padding-bottom: 20px;
+        }
+        .text-title {
+            font-family: 'Aref Ruqaa', serif; font-size: 2rem;
+            color: var(--accent-red); margin-bottom: 10px;
+        }
+        .text-subtitle {
+            font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+            color: var(--text-secondary); line-height: 1.6;
+        }
+        .matn-text {
+            font-family: 'Scheherazade New', serif;
+            font-size: var(--font-size); line-height: var(--line-height); text-align: center;
+        }
         .verse-line {
             margin: 10px 0; padding: 8px 15px; border-radius: 10px;
             cursor: pointer; transition: all 0.3s ease;
@@ -220,18 +250,15 @@
             border-color: var(--accent-gold);
         }
 
-        /* ===== MOTS SURVOLÉS ===== */
         .highlight-term {
             border-bottom: 2px dotted var(--accent-gold);
-            cursor: pointer; color: var(--accent-red); font-weight: bold;
-            transition: all 0.2s;
+            cursor: pointer; color: var(--accent-red); font-weight: bold; transition: all 0.2s;
         }
         .highlight-term:hover { background: rgba(194, 167, 111, 0.2); }
 
-        /* ===== FENÊTRE D'EXPLICATION FLOTTANTE ===== */
         .floating-def-overlay {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 2000; display: none;
-            backdrop-filter: blur(2px);
+            position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+            z-index: 2000; display: none; backdrop-filter: blur(2px);
         }
         .floating-def-overlay.show { display: block; }
         .floating-def-box {
@@ -243,7 +270,7 @@
         }
         .floating-def-box.show { display: block; }
 
-        /* ===== PARAMÈTRES ===== */
+        /* PARAMÈTRES */
         .settings-panel {
             position: fixed; bottom: 80px; right: 20px; width: 280px;
             background: var(--bg-card); border-radius: 12px; padding: 20px;
@@ -252,13 +279,22 @@
         }
         .settings-panel.show { display: block; animation: slideUp 0.3s ease; }
         .setting-group { margin-bottom: 15px; }
-        .setting-label { font-family: 'Cairo', sans-serif; font-size: 0.85rem; color: var(--text-secondary); display: block; margin-bottom: 8px; font-weight: 600; }
-        .setting-select { width: 100%; padding: 8px; border: 1px solid var(--border-color); border-radius: 6px; font-family: 'Cairo', sans-serif; }
+        .setting-label {
+            font-family: 'Cairo', sans-serif; font-size: 0.85rem;
+            color: var(--text-secondary); display: block; margin-bottom: 8px; font-weight: 600;
+        }
+        .setting-select {
+            width: 100%; padding: 8px; border: 1px solid var(--border-color);
+            border-radius: 6px; font-family: 'Cairo', sans-serif;
+        }
         input[type="range"] { width: 100%; accent-color: var(--accent-teal); }
-        .font-btn { width: 36px; height: 36px; border: 1px solid var(--border-color); background: white; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        .font-btn {
+            width: 36px; height: 36px; border: 1px solid var(--border-color);
+            background: white; border-radius: 8px; cursor: pointer; font-weight: bold;
+        }
         .font-btn:hover { background: var(--bg-primary); }
 
-        /* ===== MODALE CONTEXTE ===== */
+        /* MODAL CONTEXTE */
         .modal-overlay {
             position: fixed; inset: 0; background: rgba(0,0,0,0.5);
             display: none; align-items: center; justify-content: center; z-index: 2000;
@@ -277,11 +313,21 @@
             background: none; border: none; font-size: 1.5rem;
             cursor: pointer; color: var(--text-secondary);
         }
-        .modal-title { font-family: 'Aref Ruqaa', serif; font-size: 1.8rem; color: var(--accent-red); margin-bottom: 10px; text-align: center; }
-        .modal-subtitle { font-family: 'Cairo', sans-serif; font-size: 0.95rem; color: var(--text-secondary); text-align: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px dashed var(--border-color); }
-        .modal-text { font-family: 'Cairo', sans-serif; font-size: 0.95rem; line-height: 1.8; color: var(--text-primary); text-align: justify; }
+        .modal-title {
+            font-family: 'Aref Ruqaa', serif; font-size: 1.8rem;
+            color: var(--accent-red); margin-bottom: 10px; text-align: center;
+        }
+        .modal-subtitle {
+            font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+            color: var(--text-secondary); text-align: center; margin-bottom: 20px;
+            padding-bottom: 15px; border-bottom: 1px dashed var(--border-color);
+        }
+        .modal-text {
+            font-family: 'Cairo', sans-serif; font-size: 0.95rem;
+            line-height: 1.8; color: var(--text-primary); text-align: justify;
+        }
 
-        /* ===== BARRE DE LECTURE (BAS CENTRE) ===== */
+        /* BARRE DE LECTURE */
         .reading-bar {
             position: fixed; bottom: 0; right: var(--sidebar-width); left: 0;
             height: var(--bottom-bar-height); background: var(--bg-card);
@@ -298,22 +344,36 @@
             background: white; border-radius: 20px; cursor: pointer;
             font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 600;
             color: var(--text-primary); transition: 0.3s;
-            display: flex; align-items: center; justify-content: center;
-            white-space: nowrap;
+            display: flex; align-items: center; justify-content: center; white-space: nowrap;
         }
         .control-btn:hover { background: var(--bg-primary); border-color: var(--accent-gold); }
-        .control-btn.active { background: var(--accent-teal); color: white; border-color: var(--accent-teal); }
-        
-        .play-btn-icon {
-            width: 44px; height: 44px; padding: 0; border-radius: 50%;
-        }
-        
-        .progress-container { flex: 1; max-width: 400px; display: flex; align-items: center; gap: 10px; }
-        .progress-bar { flex: 1; height: 6px; background: var(--border-color); border-radius: 3px; overflow: hidden; position: relative; cursor: pointer; }
-        .progress-fill { height: 100%; background: var(--accent-gold); width: 0%; transition: 0.1s linear; }
-        .progress-text { font-family: 'Cairo', sans-serif; font-size: 0.8rem; color: var(--text-secondary); min-width: 40px; }
+        .play-btn-icon { width: 44px; height: 44px; padding: 0; border-radius: 50%; }
 
-        /* ===== RESPONSIVE ===== */
+        .ui-select {
+            padding: 8px 35px 8px 35px; border: 1px solid var(--border-color);
+            border-radius: 20px; font-family: 'Cairo', sans-serif;
+            font-size: 0.85rem; font-weight: 600; color: var(--text-primary);
+            background-color: white; cursor: pointer; appearance: none;
+            -webkit-appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%236b5b4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+            background-repeat: no-repeat; background-position: left 12px center;
+            transition: all 0.2s ease;
+        }
+        .ui-select:hover, .ui-select:focus {
+            border-color: var(--accent-gold); outline: none;
+        }
+
+        .progress-container { flex: 1; max-width: 400px; display: flex; align-items: center; gap: 10px; }
+        .progress-bar {
+            flex: 1; height: 6px; background: var(--border-color);
+            border-radius: 3px; overflow: hidden; position: relative; cursor: pointer;
+        }
+        .progress-fill { height: 100%; background: var(--accent-gold); width: 0%; transition: 0.1s linear; }
+        .progress-text {
+            font-family: 'Cairo', sans-serif; font-size: 0.8rem;
+            color: var(--text-secondary); min-width: 40px;
+        }
+
         @media (max-width: 900px) {
             :root { --sidebar-width: 0px; }
             .sidebar { transform: translateX(100%); width: 280px; }
@@ -322,230 +382,9 @@
             .main-content { right: 0; }
             .reading-bar { right: 0; padding: 0 10px; gap: 8px; }
             .text-container { padding: 20px; }
-            .control-btn { padding: 0 10px; font-size: 0.75rem; }
         }
-        /* ===== STYLE UNIFIÉ DES SELECT ===== */
-.ui-select {
-    padding: 10px 35px 10px 35px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background-color: var(--bg-card);
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%236b5b4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
-    background-repeat: no-repeat;
-    background-position: left 12px center;
-    transition: all 0.2s ease;
-}
-.ui-select:hover,
-.ui-select:focus {
-    border-color: var(--accent-gold);
-    background-color: white;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(194, 167, 111, 0.15);
-}
-
-/* Options du menu déroulant */
-.ui-select option {
-    background-color: var(--bg-card);
-    color: var(--text-primary);
-    padding: 10px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.9rem;
-}
-.ui-select option:checked,
-.ui-select option:hover,
-.ui-select option:focus {
-    background: linear-gradient(var(--accent-gold), var(--accent-gold)) !important;
-    background-color: var(--accent-gold) !important;
-    color: white !important;
-}
-/* ===== LIGNE TITRE + BOUTON HOME ===== */
-.sidebar-top-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 15px;
-}
-
-.menu-btn-top {
-    display: flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px; flex-shrink: 0;
-    background: var(--accent-teal);
-    border: 1px solid var(--accent-teal);
-    border-radius: 50%;
-    cursor: pointer; color: white;
-    transition: 0.2s ease; text-decoration: none;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-.menu-btn-top:hover { 
-    background: var(--accent-gold); 
-    border-color: var(--accent-gold);
-    transform: scale(1.05);
-}
-
-.sidebar-book-title {
-    font-family: 'Aref Ruqaa', serif;
-    font-size: 1.5rem;
-    color: var(--accent-red);
-    text-align: right;
-    margin: 0;
-    padding: 0;
-    border: none;
-    flex: 1;
-}
-
-/* ===== DROPDOWN DES CHAPITRES ===== */
-.chapters-dropdown-container {
-    padding: 15px;
-    border-top: 1px solid var(--border-color);
-    background: var(--bg-primary);
-}
-
-.dropdown-label {
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    font-weight: 600;
-    display: block;
-    margin-bottom: 8px;
-}
-
-/* ===== STYLE UNIFIÉ DES SELECT ===== */
-.ui-select {
-    padding: 10px 35px 10px 35px;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    font-family: 'Cairo', sans-serif;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    background-color: var(--bg-card);
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="%236b5b4e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
-    background-repeat: no-repeat;
-    background-position: left 12px center;
-    transition: all 0.2s ease;
-}
-.ui-select:hover,
-.ui-select:focus {
-    border-color: var(--accent-gold);
-    background-color: white;
-    outline: none;
-}
-
-/* ===== BOUTON SUGGÉRER ===== */
-
-
-        /* ===== ROW TITRE + HOME ===== */
-.sidebar-top-row {
-    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
-}
-.menu-btn-top {
-    display: flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px; flex-shrink: 0;
-    background: var(--accent-teal); border: 1px solid var(--accent-teal);
-    border-radius: 50%; cursor: pointer; color: white;
-    transition: 0.2s ease; text-decoration: none;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-.menu-btn-top:hover {
-    background: var(--accent-gold); border-color: var(--accent-gold);
-    transform: scale(1.05);
-}
-.sidebar-book-title {
-    font-family: 'Aref Ruqaa', serif; font-size: 1.5rem;
-    color: var(--accent-red); text-align: right;
-    margin: 0; padding: 0; border: none; flex: 1;
-}
-
-/* ===== BARRE RECHERCHE + BOUTON CHAPITRES ===== */
-.search-row { display: flex; gap: 10px; align-items: center; }
-.search-row .search-box { flex: 1; }
-.chapters-toggle-btn {
-    display: flex; align-items: center; justify-content: center;
-    width: 42px; height: 42px; flex-shrink: 0;
-    background: var(--accent-teal); color: white;
-    border: 1px solid var(--accent-teal); border-radius: 8px;
-    cursor: pointer; transition: 0.2s;
-}
-.chapters-toggle-btn:hover {
-    background: var(--accent-gold); border-color: var(--accent-gold);
-}
-
-/* ===== PANNEAU DES CHAPITRES (OVERLAY) ===== */
-.chapters-panel {
-    position: absolute; inset: 0;
-    background: var(--bg-card); z-index: 20;
-    display: none; flex-direction: column;
-    border-radius: inherit;
-}
-.chapters-panel.open {
-    display: flex;
-    animation: slideInPanel 0.3s ease;
-}
-@keyframes slideInPanel {
-    from { transform: translateX(-20px); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-}
-.chapters-panel-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 15px; border-bottom: 1px solid var(--border-color);
-    background: linear-gradient(135deg, var(--accent-teal), #1a3a4a);
-    border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
-}
-.chapters-panel-title {
-    font-family: 'Aref Ruqaa', serif; font-size: 1.2rem;
-    color: white; margin: 0;
-}
-.chapters-panel-close {
-    background: rgba(255,255,255,0.15); border: none; color: white;
-    width: 32px; height: 32px; border-radius: 50%;
-    font-size: 1.2rem; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    transition: 0.2s;
-}
-.chapters-panel-close:hover { background: rgba(255,255,255,0.3); }
-.chapters-panel-list { flex: 1; overflow-y: auto; padding: 10px; }
-
-/* ===== BOUTONS CONTEXTE + PARAMÈTRES CÔTE À CÔTE ===== */
-.sidebar-bottom {
-    padding: 10px;
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: row;
-    gap: 10px;
-}
-.context-btn-sidebar,
-.settings-btn {
-    flex: 1;
-    height: 42px;
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    background: white; border-radius: 8px; cursor: pointer;
-    font-family: 'Cairo', sans-serif; font-weight: bold;
-    font-size: 0.85rem; transition: 0.2s;
-}
-.context-btn-sidebar {
-    border: 1px solid var(--accent-red);
-    color: var(--accent-red);
-}
-.context-btn-sidebar:hover { background: var(--accent-red); color: white; }
-.settings-btn {
-    border: 1px solid var(--border-color);
-    color: var(--text-primary);
-}
-.settings-btn:hover { border-color: var(--accent-gold); background: var(--bg-primary); }
     </style>
-</head>
-<body>
+</head><body>
 
     <audio id="audioPlayer"></audio>
 
@@ -555,7 +394,7 @@
     </div>
 
     <div class="app-container" id="appContainer">
-        
+
         <button class="sidebar-toggle open" id="sidebarToggle" title="إخفاء/إظهار القائمة">
             <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
                 <polyline points="15 18 9 12 15 6"></polyline>
@@ -563,69 +402,68 @@
         </button>
 
         <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-        <div class="sidebar-top-row">
-            <a href="index.html" class="menu-btn-top" title="العودة للمكتبة">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
-                </svg>
-            </a>
-            <div class="sidebar-book-title" id="sidebarBookTitle">...</div>
-        </div>
-        <div class="search-row">
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="ابحث...">
+            <div class="sidebar-header">
+                <div class="sidebar-top-row">
+                    <a href="index.html" class="menu-btn-top" title="العودة للمكتبة">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                    <div class="sidebar-book-title" id="sidebarBookTitle">...</div>
+                </div>
+                <div class="search-row">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="ابحث...">
+                    </div>
+                    <button class="chapters-toggle-btn" id="chaptersToggleBtn" title="الفصول" style="display: none;">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <button class="chapters-toggle-btn" id="chaptersToggleBtn" title="الفصول" style="display: none;">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
-                    <line x1="8" y1="6" x2="21" y2="6"></line>
-                    <line x1="8" y1="12" x2="21" y2="12"></line>
-                    <line x1="8" y1="18" x2="21" y2="18"></line>
-                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                </svg>
-            </button>
-        </div>
-    </div>
-    
-    <div class="chapters-list" id="chaptersList"></div>
 
-    <div class="sidebar-definition" id="sidebarDefinition">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span style="font-family:'Cairo'; font-weight:bold; color:var(--accent-teal);">شرح المفردة</span>
-            <button id="closeSidebarDef" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">&times;</button>
-        </div>
-        <div id="sidebarDefText" style="font-family:'Cairo'; font-size:0.9rem; line-height:1.5; color:var(--text-primary);"></div>
-    </div>
+            <div class="chapters-list" id="chaptersList"></div>
 
-    <div class="sidebar-bottom">
-        <button class="context-btn-sidebar" id="contextBtn">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            </svg>
-            السياق
-        </button>
-        <button class="settings-btn" id="settingsBtn" title="الإعدادات">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-            </svg>
-        </button>
-    </div>
+            <div class="sidebar-definition" id="sidebarDefinition">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span style="font-family:'Cairo'; font-weight:bold; color:var(--accent-teal);">شرح المفردة</span>
+                    <button id="closeSidebarDef" style="background:none;border:none;font-size:1.2rem;cursor:pointer;">&times;</button>
+                </div>
+                <div id="sidebarDefText" style="font-family:'Cairo'; font-size:0.9rem; line-height:1.5; color:var(--text-primary);"></div>
+            </div>
 
-    <!-- Panneau des chapitres (overlay) -->
-    <div class="chapters-panel" id="chaptersPanel">
-        <div class="chapters-panel-header">
-            <h3 class="chapters-panel-title">فصول المتن</h3>
-            <button class="chapters-panel-close" id="closeChaptersPanel">&times;</button>
-        </div>
-        <div class="chapters-panel-list" id="chaptersPanelList"></div>
-    </div>
-</aside>
+            <div class="sidebar-bottom">
+                <button class="context-btn-sidebar" id="contextBtn">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    السياق
+                </button>
+                <button class="settings-btn" id="settingsBtn" title="الإعدادات">
+                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="chapters-panel" id="chaptersPanel">
+                <div class="chapters-panel-header">
+                    <h3 class="chapters-panel-title">فصول المتن</h3>
+                    <button class="chapters-panel-close" id="closeChaptersPanel">&times;</button>
+                </div>
+                <div class="chapters-panel-list" id="chaptersPanelList"></div>
+            </div>
+        </aside>
 
         <main class="main-content" id="mainScroll">
             <div class="text-container">
@@ -638,10 +476,7 @@
         </main>
 
         <div class="reading-bar" id="readingBar">
-            <!-- Sélection du récitateur -->
-            <select class="ui-select" id="reciterSelect" style="max-width: 180px;">
-                <!-- Rempli par JS -->
-            </select>
+            <select class="ui-select" id="reciterSelect" style="max-width: 180px;"></select>
 
             <button class="control-btn play-btn-icon" id="playBtn">
                 <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -652,9 +487,9 @@
                     <rect x="14" y="4" width="4" height="16"></rect>
                 </svg>
             </button>
-            
+
             <button class="control-btn" id="speedBtn" title="Vitesse de lecture">1x</button>
-            
+
             <div class="progress-container">
                 <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
                 <span class="progress-text" id="progressText">٠٪</span>
@@ -699,8 +534,6 @@
             <div id="floatingDefText"></div>
             <button id="closeFloatingDef" style="margin-top:15px; padding:8px 20px; border:none; background:var(--accent-gold); color:white; border-radius:15px; cursor:pointer; font-family:'Cairo';">إغلاق</button>
         </div>
-
-
 
     </div>
 
