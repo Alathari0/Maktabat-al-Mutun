@@ -375,13 +375,28 @@
         }
 
         @media (max-width: 900px) {
-            :root { --sidebar-width: 0px; }
-            .sidebar { transform: translateX(100%); width: 280px; }
+            :root { --sidebar-width: 0px; --bottom-bar-height: 76px; }
+            .sidebar { transform: translateX(100%); width: min(280px, 86vw); }
             .sidebar.open { transform: translateX(0); }
-            .sidebar-toggle.open { right: 300px; }
-            .main-content { right: 0; }
-            .reading-bar { right: 0; padding: 0 10px; gap: 8px; }
+            .sidebar-toggle.open { right: min(300px, calc(86vw + 20px)); }
+            .main-content { right: 0; padding: 24px 12px; }
+            .reading-bar { right: 0; padding: 8px 10px; gap: 8px; }
             .text-container { padding: 20px; }
+            .progress-container { min-width: 70px; }
+        }
+        @media (max-width: 560px) {
+            :root { --bottom-bar-height: 112px; }
+            .reading-bar { height: var(--bottom-bar-height); flex-wrap: wrap; justify-content: center; gap: 6px; }
+            .reading-bar .progress-container { order: 2; flex: 1 0 100%; max-width: none; }
+            .reading-bar .ui-select { max-width: 125px !important; }
+            .control-btn { height: 36px; padding: 0 10px; font-size: 0.78rem; }
+            .play-btn-icon { width: 40px; height: 40px; padding: 0; }
+            .text-title { font-size: 1.6rem; }
+            .matn-text { font-size: min(var(--font-size), 24px); }
+            .bismillah-text { font-size: 2.2rem; }
+            .bismillah-subtitle { font-size: 1.8rem; }
+            .bismillah-overlay::before { width: 82vw; height: 82vw; }
+            .bismillah-overlay::after { width: 68vw; height: 68vw; }
         }
     </style>
 </head><body>
@@ -1712,7 +1727,9 @@
         const sidebarDefText = document.getElementById('sidebarDefText');
         const closeSidebarDef = document.getElementById('closeSidebarDef');
 
-        let currentChapter = parseInt(localStorage.getItem(`sullam_chapter_${bookId}`) || '0');
+        const savedChapter = Number.parseInt(localStorage.getItem(`sullam_chapter_${bookId}`) || '0', 10);
+        let currentChapter = Number.isInteger(savedChapter) && savedChapter >= 0 && savedChapter < bookData.chapters.length
+            ? savedChapter : 0;
         let currentFontSize = parseInt(localStorage.getItem('sullam_fontSize') || '26');
         let currentLineHeight = parseFloat(localStorage.getItem('sullam_lineHeight') || '2.6');
         let currentFont = localStorage.getItem('sullam_font') || 'Scheherazade New';
@@ -1787,10 +1804,16 @@ closeChaptersPanel.addEventListener('click', () => chaptersPanel.classList.remov
         reciterSelect.addEventListener('change', (e) => {
             audioPlayer.src = e.target.value;
             if (audioPlayer.src && audioPlayer.src !== window.location.href) {
-                audioPlayer.play();
-                playIcon.style.display = 'none';
-                pauseIcon.style.display = 'block';
-                playBtn.classList.add('active');
+                audioPlayer.play().then(() => {
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                    playBtn.classList.add('active');
+                }).catch(err => {
+                    console.error('Audio playback failed:', err);
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    playBtn.classList.remove('active');
+                });
             } else {
                 audioPlayer.pause();
                 playIcon.style.display = 'block';
@@ -1882,21 +1905,30 @@ closeChaptersPanel.addEventListener('click', () => chaptersPanel.classList.remov
         });
 
         // --- LOGIQUE DE LA BARRE LATÉRALE (NOUVELLE VERSION) ---
+function normalizeSearch(value) {
+    return String(value || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي');
+}
+
 function renderSidebar(filter = '') {
     chaptersList.innerHTML = '';
     chaptersPanelList.innerHTML = '';
+    const term = normalizeSearch(filter);
 
     // 1) Liste des autres mutun
     for (const id in booksDatabase) {
         if (id === bookId) continue;
         const b = booksDatabase[id];
-        if (filter) {
-            const term = filter.toLowerCase();
-            if (!b.titleAr.toLowerCase().includes(term)) continue;
-        }
+        if (term && !normalizeSearch(b.titleAr).includes(term)) continue;
         const item = document.createElement('div');
         item.className = 'chapter-item';
-        item.innerHTML = `<div class="name">${b.titleAr}</div>`;
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.textContent = b.titleAr;
+        item.appendChild(name);
         item.addEventListener('click', () => {
             window.location.href = `reader.html?book=${id}`;
         });
@@ -1954,26 +1986,29 @@ function renderSidebar(filter = '') {
             activeVerseIndex = 0; 
             
             rawVerses.forEach((v, index) => {
-                const startTime = (ch.timestamps && ch.timestamps[index]) ? ch.timestamps[index] : index * 5; 
-                const endTime = (ch.timestamps && ch.timestamps[index+1]) ? ch.timestamps[index+1] : (ch._end || startTime + 5);
+                const startTime = Array.isArray(ch.timestamps) && Number.isFinite(ch.timestamps[index])
+                    ? ch.timestamps[index] : index * 5;
+                const endTime = Array.isArray(ch.timestamps) && Number.isFinite(ch.timestamps[index + 1])
+                    ? ch.timestamps[index + 1] : (Number.isFinite(ch._end) ? ch._end : startTime + 5);
                 versesData.push({ start: startTime, end: endTime });
 
-                let formattedText = v;
-                if (ch.terms) {
+                const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                })[char]);
+                let formattedText = escapeHtml(v);
+                if (Array.isArray(ch.terms)) {
                     ch.terms.forEach(term => {
-                        const cleanWord = term.word.replace(/[\u064B-\u065F\u0670]/g, '');
+                        if (!term || typeof term.word !== 'string') return;
+                        const cleanWord = term.word.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
+                        if (!cleanWord) return;
                         let regexStr = '';
-                        for (let char of cleanWord) {
-                            regexStr += char + '[\\u064B-\\u065F\\u0670]*';
+                        for (const char of cleanWord) {
+                            regexStr += char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\u064B-\\u065F\\u0670\\u0640]*';
                         }
                         const regex = new RegExp(`(${regexStr})`, 'g');
-                        
-                        let defText = term.def || "";
-                        if (typeof term.def === 'object') {
-                            defText = term.def['ar'] || "";
-                        }
-
-                        formattedText = formattedText.replace(regex, `<span class="highlight-term" data-def="${defText}">$1</span>`);
+                        let defText = term.def || '';
+                        if (typeof term.def === 'object') defText = term.def.ar || '';
+                        formattedText = formattedText.replace(regex, `<span class="highlight-term" data-def="${escapeHtml(defText)}">$1</span>`);
                     });
                 }
 
@@ -2094,10 +2129,16 @@ function renderSidebar(filter = '') {
                     if (audioPlayer.ended) {
                         audioPlayer.currentTime = bookData.chapters[currentChapter]._start;
                     }
-                    audioPlayer.play();
-                    playIcon.style.display = 'none';
-                    pauseIcon.style.display = 'block';
-                    playBtn.classList.add('active');
+                    audioPlayer.play().then(() => {
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        playBtn.classList.add('active');
+                    }).catch(err => {
+                        console.error('Audio playback failed:', err);
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        playBtn.classList.remove('active');
+                    });
                 } else {
                     audioPlayer.pause();
                     playIcon.style.display = 'block';
