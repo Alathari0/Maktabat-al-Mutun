@@ -474,18 +474,21 @@
 
     <script>
         const libraryData = [
-            { id: "sullam", titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ", authorAr: "الشيخ حافظ الحكمي", descAr: "منظومة في أصول الدين والتوحيد.", type: "منظومة", link: "reader.html?book=sullam" },
-            { id: "taiyah", titleAr: "تَائِيَّةُ الإِلْبِيرِي", authorAr: "أبو إسحاق الإلبيري", descAr: "منظومة في السير إلى الله والدار الآخرة.", type: "قصيدة", link: "reader.html?book=taiyah" },
-            { id: "siyar", titleAr: "مَنْظُومَةٌ فِي السَّيْرِ إِلَى اللهِ", authorAr: "الإمام عبد الرحمن بن ناصر السعدي", descAr: "منظومة في الرقائق والزهد.", type: "منظومة", link: "reader.html?book=siyar" },
-            { id: "wahhabiyyah", titleAr: "تَخْمِيسُ قَصِيدَةِ إِنْ كَانَ تَابِعُ أَحْمَدَ", authorAr: "الشيخ ملاً عمران بن علي", descAr: "قصيدة في نصرة الدعوة السلفية.", type: "قصيدة", link: "reader.html?book=wahhabiyyah" },
-            { id: "adai-qabr", titleAr: "أَدَاعِي الْقَبْرِ", authorAr: "الشيخ علي بن يحيى الحدادي", descAr: "أبيات في الزهد والقبر.", type: "أبيات", link: "reader.html?book=adai-qabr" },
-            { id: "samitu", titleAr: "سَمِعْتُ الَّذِي مِنْ هَوْلِهِ أَتَأَلَّمُ", authorAr: "الحسين بن أحمد النجمي", descAr: "أبيات في الزهد والخوف من الله.", type: "أبيات", link: "reader.html?book=samitu" },
-            { id: "lamiyah-wardi", titleAr: "لَامِيَّةُ ابْنِ الوَرْدِي", authorAr: "عمر بن المظفّر ابن الوردي", descAr: "نصيحة جامعة في الحكم والمواعظ.", type: "لامية", link: "reader.html?book=lamiyah-wardi" },
-            { id: "nuniyah", titleAr: "النُّونِيَّة", authorAr: "أبو أنس سالم المصراتي", descAr: "قصيدة نونية في المواعظ.", type: "نونية", link: "reader.html?book=nuniyah" },
-            { id: "lamiyah-qayyim", titleAr: "لَامِيَةُ ابْنِ الْقَيِّمِ", authorAr: "الإمام ابن قيم الجوزية", descAr: "قصيدة لامية في ذم الصوفية.", type: "لامية", link: "reader.html?book=lamiyah-qayyim" },
-            { id: "bad-al-khabith", titleAr: "بَادَ الخَبِيث", authorAr: "أبي عبد الرحمن أحمد الحلبي", descAr: "أبيات في ذم الشر والفساد.", type: "أبيات", link: "reader.html?book=bad-al-khabith" },
-            { id: "haiyah", titleAr: "حائية ابن أبي داود في السنة", authorAr: "ابن أبي داود", descAr: "قصيدة في السنة والاعتقاد.", type: "حائية", link: "reader.html?book=haiyah" },
-            { id: "in-massana", titleAr: "إِن مسّنا الضّر أو ضاقت بنا الحيل", authorAr: "غير محدد", descAr: "قصيدة في التضرع إلى الله وكشف الكرب.", type: "قصيدة", link: "reader.html?book=in-massana" }
+            { id: "sullam", titleAr: "سُلَّم الْوُصُولِ إِلَىٰ عِلْمِ الْأُصُولِ", authorAr: "الشيخ حافظ الحكمي", type: "منظومة", link: "reader.html?book=sullam" },
+            { id: "taiyah", titleAr: "تَائِيَّةُ الإِلْبِيرِي", authorAr: "أبو إسحاق الإلبيري", type: "قصيدة", link: "reader.html?book=taiyah" },
+            { id: "siyar", titleAr: "مَنْظُومَةٌ فِي السَّيْرِ إِلَى اللهِ", authorAr: "الإمام عبد الرحمن بن ناصر السعدي", type: "منظومة", link: "reader.html?book=siyar" },
+            { id: "wahhabiyyah", titleAr: "تَخْمِيسُ قَصِيدَةِ إِنْ كَانَ تَابِعُ أَحْمَدَ", authorAr: "الشيخ ملاً عمران بن علي", type: "قصيدة", link: "reader.html?book=wahhabiyyah" },
+            { id: "adai-qabr", titleAr: "أَدَاعِي الْقَبْرِ", authorAr: "الشيخ علي بن يحيى الحدادي", type: "أبيات", link: "reader.html?book=adai-qabr" },
+            { id: "samitu", titleAr: "سَمِعْتُ الَّذِي مِنْ هَوْلِهِ أَتَأَلَّمُ", authorAr: "الحسين بن أحمد النجمي", type: "أبيات", link: "reader.html?book=samitu" },
+            { id: "lamiyah-wardi", titleAr: "لَامِيَّةُ ابْنِ الوَرْدِي", authorAr: "عمر بن المظفّر ابن الوردي", type: "لامية", link: "reader.html?book=lamiyah-wardi" },
+            { id: "nuniyah", titleAr: "ﺍﻟﻨﻮﻧﻴﺔ قل للذي بالمدخلي رماني", authorAr: "أبو أنس سالم المصراتي", type: "نونية", link: "reader.html?book=nuniyah" },
+            { id: "lamiyah-qayyim", titleAr: "لَامِيَةُ ابْنِ الْقَيِّمِ", authorAr: "الإمام ابن قيم الجوزية", type: "لامية", link: "reader.html?book=lamiyah-qayyim" },
+            { id: "bad-al-khabith", titleAr: "بَادَ الخَبِيث", authorAr: "أبي عبد الرحمن أحمد الحلبي", type: "أبيات", link: "reader.html?book=bad-al-khabith" },
+            { id: "haiyah", titleAr: "حائية ابن أبي داود في السنة", authorAr: "ابن أبي داود", type: "حائية", link: "reader.html?book=haiyah" },
+            { id: "in-massana", titleAr: "إِن مسّنا الضّر أو ضاقت بنا الحيل", authorAr: "ابن عمر الضمدي", type: "قصيدة", link: "reader.html?book=in-massana" }
+            { id: "lamiyah-taymiyyah",titleAr: "لَامِيَّةُ ابْنِ تَيْمِيَّة",authorAr: "شيخ الإسلام ابن تيمية",type: "لامية",link: "reader.html?book=lamiyah-taymiyyah"
+},
+        
         ];
 
         const searchInput = document.getElementById('searchInput');
