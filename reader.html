@@ -67,19 +67,6 @@
         .app-container.active { display: block; animation: fadeIn 1s ease; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-        /* BOUTON MENU FLOTTANT */
-        .sidebar-toggle {
-            position: fixed; top: 15px; right: 20px;
-            width: 40px; height: 40px; background: var(--bg-card);
-            border: 1px solid var(--border-color); border-radius: 50%; cursor: pointer;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--accent-teal); z-index: 120; box-shadow: 0 2px 10px rgba(0,0,0,0.15);
-            transition: right 0.3s ease, transform 0.3s ease;
-        }
-        .sidebar-toggle.open { right: calc(var(--sidebar-width) + 20px); }
-        .sidebar-toggle svg { transition: transform 0.3s; }
-        .sidebar-toggle.open svg { transform: rotate(180deg); }
-
         /* SIDEBAR */
         .sidebar {
             position: fixed; top: 0; right: 0; bottom: 0; width: var(--sidebar-width);
@@ -88,7 +75,6 @@
             box-shadow: -5px 0 20px var(--shadow);
             transition: transform 0.3s ease;
         }
-        .sidebar.closed { transform: translateX(100%); }
         .sidebar-header { padding: 15px; border-bottom: 1px solid var(--border-color); }
 
         .sidebar-top-row {
@@ -363,6 +349,11 @@
             border-color: var(--accent-gold); outline: none;
         }
 
+        .reciter-label {
+            font-family: 'Cairo', sans-serif; font-size: 0.85rem; font-weight: 700;
+            color: var(--accent-teal); white-space: nowrap; max-width: 180px;
+            overflow: hidden; text-overflow: ellipsis; flex-shrink: 0;
+        }
         .progress-container { flex: 1; max-width: 400px; display: flex; align-items: center; gap: 10px; }
         .progress-bar {
             flex: 1; height: 6px; background: var(--border-color);
@@ -375,28 +366,23 @@
         }
 
         @media (max-width: 900px) {
-            :root { --sidebar-width: 0px; --bottom-bar-height: 76px; }
-            .sidebar { transform: translateX(100%); width: min(280px, 86vw); }
-            .sidebar.open { transform: translateX(0); }
-            .sidebar-toggle.open { right: min(300px, calc(86vw + 20px)); }
-            .main-content { right: 0; padding: 24px 12px; }
-            .reading-bar { right: 0; padding: 8px 10px; gap: 8px; }
+            :root { --sidebar-width: 270px; }
+            .sidebar { width: var(--sidebar-width); transform: none; }
+            .main-content { right: var(--sidebar-width); padding: 20px 10px; }
+            .reading-bar { right: var(--sidebar-width); padding: 0 8px; gap: 8px; justify-content: flex-start; overflow-x: auto; }
+            .progress-container { min-width: 90px; }
             .text-container { padding: 20px; }
-            .progress-container { min-width: 70px; }
         }
-        @media (max-width: 560px) {
-            :root { --bottom-bar-height: 112px; }
-            .reading-bar { height: var(--bottom-bar-height); flex-wrap: wrap; justify-content: center; gap: 6px; }
-            .reading-bar .progress-container { order: 2; flex: 1 0 100%; max-width: none; }
-            .reading-bar .ui-select { max-width: 125px !important; }
-            .control-btn { height: 36px; padding: 0 10px; font-size: 0.78rem; }
-            .play-btn-icon { width: 40px; height: 40px; padding: 0; }
-            .text-title { font-size: 1.6rem; }
-            .matn-text { font-size: min(var(--font-size), 24px); }
-            .bismillah-text { font-size: 2.2rem; }
-            .bismillah-subtitle { font-size: 1.8rem; }
-            .bismillah-overlay::before { width: 82vw; height: 82vw; }
-            .bismillah-overlay::after { width: 68vw; height: 68vw; }
+        @media (max-width: 600px) {
+            :root { --sidebar-width: 245px; --bottom-bar-height: 68px; }
+            .sidebar { width: var(--sidebar-width); }
+            .main-content { right: var(--sidebar-width); padding: 12px 6px; }
+            .reading-bar { right: var(--sidebar-width); gap: 6px; padding: 0 6px; }
+            .control-btn { height: 36px; padding: 0 9px; font-size: 0.75rem; }
+            .play-btn-icon { width: 38px; height: 38px; min-width: 38px; padding: 0; }
+            .progress-container { min-width: 65px; gap: 5px; }
+            .progress-text { min-width: 30px; font-size: 0.7rem; }
+            .reciter-label { font-size: 0.72rem; max-width: 105px; }
         }
     </style>
 </head><body>
@@ -409,12 +395,6 @@
     </div>
 
     <div class="app-container" id="appContainer">
-
-        <button class="sidebar-toggle open" id="sidebarToggle" title="إخفاء/إظهار القائمة">
-            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
-                <polyline points="15 18 9 12 15 6"></polyline>
-            </svg>
-        </button>
 
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
@@ -491,7 +471,7 @@
         </main>
 
         <div class="reading-bar" id="readingBar">
-            <select class="ui-select" id="reciterSelect" style="max-width: 180px;"></select>
+            <span class="reciter-label" id="reciterLabel" dir="rtl">لا يوجد صوت</span>
 
             <button class="control-btn play-btn-icon" id="playBtn">
                 <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -1663,23 +1643,6 @@
                 }
             ]
         }
-        "lamiyah-taymiyyah": {
-            titleAr: "لَامِيَّةُ ابْنِ تَيْمِيَّة",
-            reciters: [],
-            chapters: [
-                { 
-            id: 1,
-            title: "لامية ابن تيمية",
-            subtitle: "شيخ الإسلام ابن تيمية",
-            context: {
-                ar: "قصيدة في بيان عقيدة أهل السنة والجماعة."
-            },
-            timestamps: [],
-            terms: [],
-            text: `يَا سَائِلِي عَنْ مَذْهَبِي وَعَقِيدَتِي\nرُزِقَ الْهُدَىٰ مَنْ لِلْهِدَايَةِ يَسْأَلُ\nاسْمَعْ كَلَامَ مُحَقِّقٍ فِي قَوْلِهِ\nلَا يَنْثَنِي عَنْهُ وَلَا يَتَبَدَّلُ\nحُبُّ الصَّحَابَةِ كُلِّهِمْ لِي مَذْهَبٌ\nوَمَوَدَّةُ الْقُرْبَىٰ بِهَا أَتَوَسَّلُ\nوَلِكُلِّهِمْ قَدْرٌ عَلَا وَفَضَائِلٌ\nلَٰكِنَّمَا الصِّدِّيقُ مِنْهُمْ أَفْضَلُ\nوَأَقُولُ فِي الْقُرْآنِ مَا جَاءَتْ بِهِ\nآيَاتُهُ، فَهُوَ الْكَرِيمُ الْمُنْزَلُ\nوَأَقُولُ قَالَ اللَّهُ جَلَّ جَلَالُهُ\nوَالْمُصْطَفَى الْهَادِي، وَلَا أَتَأَوَّلُ\nوَجَمِيعُ آيَاتِ الصِّفَاتِ أُمِرُّهَا\nحَقًّا كَمَا نَقَلَ الطِّرَازُ الْأَوَّلُ\nوَأَرُدُّ عُهْدَتَهَا إِلَىٰ نُقَّالِهَا\nوَأَصُونُهَا عَنْ كُلِّ مَا يُتَخَيَّلُ\nقُبْحًا لِمَنْ نَبَذَ الْقُرَانَ وَرَاءَهُ\nوَإِذَا اسْتَدَلَّ يَقُولُ: قَالَ الْأَخْطَلُ\nوَالْمُؤْمِنُونَ يَرَوْنَ حَقًّا رَبَّهُمْ\nوَإِلَى السَّمَاءِ بِغَيْرِ كَيْفٍ يَنْزِلُ\nوَأُقِرُّ بِالْمِيزَانِ وَالْحَوْضِ الَّذِي\nأَرْجُو بِأَنِّي مِنْهُ رَيًّا أَنْهَلُ\nوَكَذَا الصِّرَاطُ يُمَدُّ فَوْقَ جَهَنَّمٍ\nفَمُسَلَّمٌ نَاجٍ، وَآخَرُ مُهْمَلُ\nوَالنَّارُ يَصْلَاهَا الشَّقِيُّ بِحِكْمَةٍ\nوَكَذَا التَّقِيُّ إِلَى الْجِنَانِ سَيَدْخُلُ\nوَلِكُلِّ حَيٍّ عَاقِلٍ فِي قَبْرِهِ\nعَمَلٌ يُقَارِنُهُ هُنَاكَ وَيُسْأَلُ\nهَٰذَا اعْتِقَادُ الشَّافِعِيِّ، وَمَالِكٍ،\nوَأَبِي حَنِيفَةَ؛ ثُمَّ أَحْمَدَ يُنْقَلُ\nفَإِنِ اتَّبَعْتَ سَبِيلَهُمْ فَمُوَفَّقٌ\nوَإِنِ ابْتَدَعْتَ فَمَا عَلَيْكَ مُعَوَّلُ`
-        }
-    ]
-},
     };
     </script>
 
@@ -1697,7 +1660,6 @@
         const overlay = document.getElementById('bismillahOverlay');
         const app = document.getElementById('appContainer');
         const sidebar = document.getElementById('sidebar');
-        const sidebarToggle = document.getElementById('sidebarToggle');
         const mainContent = document.getElementById('mainScroll');
         const readingBar = document.getElementById('readingBar');
         const contextBtn = document.getElementById('contextBtn');
@@ -1718,7 +1680,7 @@
         const progressText = document.getElementById('progressText');
         
         const speedBtn = document.getElementById('speedBtn');
-        const reciterSelect = document.getElementById('reciterSelect');
+        const reciterLabel = document.getElementById('reciterLabel');
         
         const settingsBtn = document.getElementById('settingsBtn');
         const settingsPanel = document.getElementById('settingsPanel');
@@ -1744,14 +1706,11 @@
         const sidebarDefText = document.getElementById('sidebarDefText');
         const closeSidebarDef = document.getElementById('closeSidebarDef');
 
-        const savedChapter = Number.parseInt(localStorage.getItem(`sullam_chapter_${bookId}`) || '0', 10);
-        let currentChapter = Number.isInteger(savedChapter) && savedChapter >= 0 && savedChapter < bookData.chapters.length
-            ? savedChapter : 0;
+        let currentChapter = parseInt(localStorage.getItem(`sullam_chapter_${bookId}`) || '0');
         let currentFontSize = parseInt(localStorage.getItem('sullam_fontSize') || '26');
         let currentLineHeight = parseFloat(localStorage.getItem('sullam_lineHeight') || '2.6');
         let currentFont = localStorage.getItem('sullam_font') || 'Scheherazade New';
         let versesData = []; 
-        let isSidebarOpen = true;
 
         let currentSpeedIndex = 0;
         const speeds = [1, 1.25, 1.5, 1.75, 2, 0.75];
@@ -1797,49 +1756,24 @@ closeChaptersPanel.addEventListener('click', () => chaptersPanel.classList.remov
         // --- GESTION DE LA LISTE DES AUTRES LIVRES ---
         
 
-        // --- GESTION DU RÉCITATEUR ---
-        function populateReciters() {
-            reciterSelect.innerHTML = '';
-            if (bookData.reciters && bookData.reciters.length > 0) {
-                bookData.reciters.forEach((rec, index) => {
-                    const opt = document.createElement('option');
-                    opt.value = rec.src;
-                    opt.textContent = rec.name;
-                    if (index === 0) opt.selected = true;
-                    reciterSelect.appendChild(opt);
-                });
-                audioPlayer.src = bookData.reciters[0].src;
+        // --- AFFICHAGE DU RÉCITATEUR ET CHARGEMENT AUTOMATIQUE ---
+        function populateReciter() {
+            const reciter = bookData.reciters && bookData.reciters.length > 0
+                ? bookData.reciters[0]
+                : null;
+
+            if (reciter) {
+                reciterLabel.textContent = `إلقاء ${reciter.name}`;
+                reciterLabel.title = `إلقاء ${reciter.name}`;
+                audioPlayer.src = reciter.src;
             } else {
-                const opt = document.createElement('option');
-                opt.value = '';
-                opt.textContent = 'لا يوجد صوت';
-                reciterSelect.appendChild(opt);
-                audioPlayer.src = '';
+                reciterLabel.textContent = 'لا يوجد صوت';
+                reciterLabel.title = 'لا يوجد صوت';
+                audioPlayer.removeAttribute('src');
             }
         }
 
-        reciterSelect.addEventListener('change', (e) => {
-            audioPlayer.src = e.target.value;
-            if (audioPlayer.src && audioPlayer.src !== window.location.href) {
-                audioPlayer.play().then(() => {
-                    playIcon.style.display = 'none';
-                    pauseIcon.style.display = 'block';
-                    playBtn.classList.add('active');
-                }).catch(err => {
-                    console.error('Audio playback failed:', err);
-                    playIcon.style.display = 'block';
-                    pauseIcon.style.display = 'none';
-                    playBtn.classList.remove('active');
-                });
-            } else {
-                audioPlayer.pause();
-                playIcon.style.display = 'block';
-                pauseIcon.style.display = 'none';
-                playBtn.classList.remove('active');
-            }
-        });
-
-        populateReciters();
+        populateReciter();
 
         speedBtn.addEventListener('click', () => {
             currentSpeedIndex = (currentSpeedIndex + 1) % speeds.length;
@@ -1861,17 +1795,6 @@ closeChaptersPanel.addEventListener('click', () => chaptersPanel.classList.remov
                 ch._start = (ch.audioStart !== undefined) ? ch.audioStart : ch._switchAt;
             });
         })();
-
-        sidebarToggle.addEventListener('click', () => {
-    isSidebarOpen = !isSidebarOpen;
-    if (isSidebarOpen) {
-        sidebar.classList.remove('closed');
-        sidebarToggle.classList.add('open');
-    } else {
-        sidebar.classList.add('closed');
-        sidebarToggle.classList.remove('open');
-    }
-});
 
         let lastScrollTop = 0;
         mainContent.addEventListener('scroll', () => {
@@ -1922,30 +1845,21 @@ closeChaptersPanel.addEventListener('click', () => chaptersPanel.classList.remov
         });
 
         // --- LOGIQUE DE LA BARRE LATÉRALE (NOUVELLE VERSION) ---
-function normalizeSearch(value) {
-    return String(value || '')
-        .toLowerCase()
-        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
-        .replace(/[أإآ]/g, 'ا')
-        .replace(/ى/g, 'ي');
-}
-
 function renderSidebar(filter = '') {
     chaptersList.innerHTML = '';
     chaptersPanelList.innerHTML = '';
-    const term = normalizeSearch(filter);
 
     // 1) Liste des autres mutun
     for (const id in booksDatabase) {
         if (id === bookId) continue;
         const b = booksDatabase[id];
-        if (term && !normalizeSearch(b.titleAr).includes(term)) continue;
+        if (filter) {
+            const term = filter.toLowerCase();
+            if (!b.titleAr.toLowerCase().includes(term)) continue;
+        }
         const item = document.createElement('div');
         item.className = 'chapter-item';
-        const name = document.createElement('div');
-        name.className = 'name';
-        name.textContent = b.titleAr;
-        item.appendChild(name);
+        item.innerHTML = `<div class="name">${b.titleAr}</div>`;
         item.addEventListener('click', () => {
             window.location.href = `reader.html?book=${id}`;
         });
@@ -2003,29 +1917,26 @@ function renderSidebar(filter = '') {
             activeVerseIndex = 0; 
             
             rawVerses.forEach((v, index) => {
-                const startTime = Array.isArray(ch.timestamps) && Number.isFinite(ch.timestamps[index])
-                    ? ch.timestamps[index] : index * 5;
-                const endTime = Array.isArray(ch.timestamps) && Number.isFinite(ch.timestamps[index + 1])
-                    ? ch.timestamps[index + 1] : (Number.isFinite(ch._end) ? ch._end : startTime + 5);
+                const startTime = (ch.timestamps && ch.timestamps[index]) ? ch.timestamps[index] : index * 5; 
+                const endTime = (ch.timestamps && ch.timestamps[index+1]) ? ch.timestamps[index+1] : (ch._end || startTime + 5);
                 versesData.push({ start: startTime, end: endTime });
 
-                const escapeHtml = (value) => String(value).replace(/[&<>"']/g, char => ({
-                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-                })[char]);
-                let formattedText = escapeHtml(v);
-                if (Array.isArray(ch.terms)) {
+                let formattedText = v;
+                if (ch.terms) {
                     ch.terms.forEach(term => {
-                        if (!term || typeof term.word !== 'string') return;
-                        const cleanWord = term.word.replace(/[\u064B-\u065F\u0670\u0640]/g, '');
-                        if (!cleanWord) return;
+                        const cleanWord = term.word.replace(/[\u064B-\u065F\u0670]/g, '');
                         let regexStr = '';
-                        for (const char of cleanWord) {
-                            regexStr += char.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\u064B-\\u065F\\u0670\\u0640]*';
+                        for (let char of cleanWord) {
+                            regexStr += char + '[\\u064B-\\u065F\\u0670]*';
                         }
                         const regex = new RegExp(`(${regexStr})`, 'g');
-                        let defText = term.def || '';
-                        if (typeof term.def === 'object') defText = term.def.ar || '';
-                        formattedText = formattedText.replace(regex, `<span class="highlight-term" data-def="${escapeHtml(defText)}">$1</span>`);
+                        
+                        let defText = term.def || "";
+                        if (typeof term.def === 'object') {
+                            defText = term.def['ar'] || "";
+                        }
+
+                        formattedText = formattedText.replace(regex, `<span class="highlight-term" data-def="${defText}">$1</span>`);
                     });
                 }
 
@@ -2038,17 +1949,10 @@ function renderSidebar(filter = '') {
                     if (e.target.classList.contains('highlight-term')) {
                         e.stopPropagation();
                         const defText = e.target.dataset.def;
-                        if (isSidebarOpen) {
-                            sidebarDefText.textContent = defText;
-                            sidebarDefinition.classList.add('show');
-                            floatingDefOverlay.classList.remove('show');
-                            floatingDefBox.classList.remove('show');
-                        } else {
-                            floatingDefText.textContent = defText;
-                            floatingDefOverlay.classList.add('show');
-                            floatingDefBox.classList.add('show');
-                            sidebarDefinition.classList.remove('show');
-                        }
+                        sidebarDefText.textContent = defText;
+                        sidebarDefinition.classList.add('show');
+                        floatingDefOverlay.classList.remove('show');
+                        floatingDefBox.classList.remove('show');
                         return; 
                     }
                     if (audioPlayer.src && audioPlayer.src !== window.location.href) {
@@ -2146,16 +2050,10 @@ function renderSidebar(filter = '') {
                     if (audioPlayer.ended) {
                         audioPlayer.currentTime = bookData.chapters[currentChapter]._start;
                     }
-                    audioPlayer.play().then(() => {
-                        playIcon.style.display = 'none';
-                        pauseIcon.style.display = 'block';
-                        playBtn.classList.add('active');
-                    }).catch(err => {
-                        console.error('Audio playback failed:', err);
-                        playIcon.style.display = 'block';
-                        pauseIcon.style.display = 'none';
-                        playBtn.classList.remove('active');
-                    });
+                    audioPlayer.play();
+                    playIcon.style.display = 'none';
+                    pauseIcon.style.display = 'block';
+                    playBtn.classList.add('active');
                 } else {
                     audioPlayer.pause();
                     playIcon.style.display = 'block';
